@@ -1,7 +1,9 @@
 pandas
-numpy
+bumpy
 scipy
 scikit-learn
+statsmodels
+patsy
 pingouin
 matplotlib
 seaborn
