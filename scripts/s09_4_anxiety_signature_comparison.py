@@ -9,7 +9,7 @@ from os.path import join
 import pandas as pd
 import statsmodels.formula.api as smf
 
-basedir = '/Users/acalvet/Repositories/VITCS_NEW_REVIEW'
+basedir = '<PATH_TO_PROJECT>'
 
 # no tindrem els patterns en un mateix!
 pat_exp_other_path = join(basedir, 'results', 'comparison_existing_signatures', 'pat_exp_full_sample_all_signatures.xlsx') # from 04d

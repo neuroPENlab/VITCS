@@ -24,14 +24,17 @@ contrast_subpath = fullfile('REVERSAL', 'FIRST_LEVEL_REVERSAL_Half_ALL'); % <-- 
 sigdir  = fullfile(basedir, 'results', 'VITCS_development');   % where 02_train_VITCS_signature.m wrote its outputs
 savedir = fullfile(basedir, 'results', 'VITCS_validation');   % <-- if necessary, EDIT THIS
 
+% Acquisition contrasts used for TRAINING (needed for the permutation test)
+train_files = {'<name_CS+_file>'; '<name_CS-_file>'};     % <-- EDIT THIS
+
 %% Evaluate VITCS model on the Test Set (acquisition)
 contrast_files = {'<name_CS+_file>'; '<name_CS-_file>'};     % <-- EDIT THIS
 contrast_names = {'CS+', 'CS-'};
 results_acq  = run_test_set_validation(basedir, contrastdir, contrast_subpath, contrast_files, contrast_names, ...
-    fullfile(sigdir, 'VITCS_unthresholded_10foldCV.nii'), savedir, 'VITCS_acq', true, 10000);
+    fullfile(sigdir, 'VITCS_unthresholded_10foldCV.nii'), savedir, 'VITCS_acq', true, 10000, train_files);
 
 %% Evaluate VITCS model on the Test Set (reversal)
 contrast_files = {'<name_newCS+_file>'; '<name_newCS-_file>'};     % <-- EDIT THIS
 contrast_names = {'newCS+', 'newCS-'};
 results_rev  = run_test_set_validation(basedir, contrastdir, contrast_subpath, contrast_files, contrast_names, ...
-    fullfile(sigdir, 'VITCS_unthresholded_10foldCV.nii'), savedir, 'VITCS_rev', true, 10000);
+    fullfile(sigdir, 'VITCS_unthresholded_10foldCV.nii'), savedir, 'VITCS_rev', true, 10000, train_files);

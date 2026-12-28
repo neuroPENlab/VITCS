@@ -4,16 +4,8 @@
 % exclusively on the first five CS+ and CS- trials of the threat acquisition 
 % phase, to examine the temporal dynamics of threat learning.
 %
-% From Methods: "Given the relevance of temporal dynamics in neural responses 
-% during human threat conditioning [...], we developed two complementary 
-% stage-specific predictive models. The VITCS-early model was trained 
-% exclusively on the first five CS+ and CS- trials during threat acquisition, 
-% whereas the VITCS-late model was trained on the last five CS+ and CS- trials. 
-% As detailed in the Supplementary Information, performance was broadly similar 
-% to that of the signature trained using all trials."
-%
 % This script runs the full VITCS-early pipeline, reusing the same
-% shared routines as the main VITCS model (see s02, s03_1, s03_2, s05):
+% shared routines as the main VITCS model (see s02, s03_1, s03_2, s04):
 %   (1) training with 10-fold CV on the early-trial contrast images 
 %       from the Training Set,
 %   (2) validation on the independent Test Set (acquisition and
@@ -22,10 +14,10 @@
 %   (4) bootstrap feature-stability analysis.
 %
 % To run ENIGMA generalization, mediation and anxiety risk analyses:
-%   (1) s04_1_generalization_ENIGMA.m and s04_2_generalization_ENIGMA_analysis.py
+%   (1) s05_1_generalization_ENIGMA.m and s05_2_generalization_ENIGMA_analysis.py
 %       with SIGNATURE = 'VITCS_early'
 %   (2) s07_mediation_analysis.m with SIGNATURE = 'VITCS_early'
-%   (3) s08_anxiety_risk_analysis.py with SIGNATURE = 'VITCS_early'
+%   (3) s08_anxiety_analysis.py with SIGNATURE = 'VITCS_early'
 %
 % Dependencies: CANlab Core Tools (fmri_data, predict, roc_plot,
 %               canlab_pattern_similarity), Spider Toolbox
@@ -46,6 +38,7 @@ list_subj = list_subj(~ismember(list_subj, {'.', '..'}));
 % For VITCS-early development and stability analysis
 CSp_early_paths = fullfile(contrastdir, list_subj, contrast_subpath, '<CS+early_contrast_name>.nii'); % <-- EDIT contrast name
 CSm_early_paths = fullfile(contrastdir, list_subj, contrast_subpath, '<CS-early_contrast_name>.nii'); % <-- EDIT contrast name
+train_files = {'<CS+early_contrast_name>'; '<CS-early_contrast_name>'};     % <-- EDIT THIS
 
 % For VITCS-early validation -> all trials
 contrast_files_test_acq = {'<name_CS+_file>'; '<name_CS-_file>'};     % <-- EDIT THIS
@@ -64,12 +57,12 @@ run_signature_training(basedir, CSp_early_paths, CSm_early_paths, savedir, 'VITC
 
 %% Evaluate VITCS-early model on the Test Set
 res_VITCSearly_acq  = run_test_set_validation(basedir, contrastdir, contrast_subpath, contrast_files_test_acq, ...
-    contrast_names_test_acq, fullfile(savedir, 'VITCSearly_unthresholded_10foldCV.nii'), ...
-    savedir, 'VITCS-early_acq.mat', true, 10000);
+    contrast_names_test_acq, fullfile(savedir, 'VITCS-early_unthresholded_10foldCV.nii'), ...
+    savedir, 'VITCS-early_acq', true, 10000, train_files);
 
 res_VITCSearly_rev  = run_test_set_validation(basedir, contrastdir, contrast_subpath, contrast_files_test_rev, ...
     contrast_names_test_rev, fullfile(savedir, 'VITCS-early_unthresholded_10foldCV.nii'), ...
-    savedir, 'VITCS-early_rev', true, 10000);
+    savedir, 'VITCS-early_rev', true, 10000, train_files);
 
 %% VITCS-early pattern expression for CS+ and CS- across the full sample
 pat_exp_all_trials = run_full_sample_xval_pattern_expression(basedir, contrastdir, contrast_subpath, ...

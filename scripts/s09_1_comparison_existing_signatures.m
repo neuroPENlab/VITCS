@@ -1,20 +1,11 @@
-%% s09_comparison_existing_signatures.m
+%% s09_1_comparison_existing_signatures.m
 % -------------------------------------------------------------------
 % Benchmark VITCS against previously published affective/threat-related
 % brain signatures: pattern expression, classification accuracy, 
 % pairwise significance comparisons, and shared variance with VITCS.
 %
-% From Results: "the VITCS significantly outperformed all existing
-% signatures, even under conservative correction for multiple
-% comparisons (McNemar Pairwise, p<0.01; Fig. 4). Differences among
-% several previously published threat-, fear- and pain-related brain
-% signatures were not statistically significant (Supplementary Table
-% 5)." And: "we quantified the proportion of shared variance (R^2)
-% between VITCS pattern expression and the outputs of each benchmark
-% signature during CS+ trials across participants [...] (Table 5)."
-%
 % To RUN NEXT STEPS (ENIGMA, mediation and anxiety risk analyses):
-%   (1) s04_1_generalization_ENIGMA.m and s04_2_generalization_ENIGMA_analysis.py
+%   (1) s05_1_generalization_ENIGMA.m and s05_2_generalization_ENIGMA_analysis.py
 %       with SIGNATURE = 'Reddan-Threat' and = 'Liu-SUITAS'
 %   (2) s07_mediation_analysis.m with SIGNATURE = 'Reddan-Threat' and = 'Liu-SUITAS'
 %   (3) s08_anxiety_risk_analysis.py with SIGNATURE = 'Reddan-Threat' and = 'Liu-SUITAS'
@@ -126,7 +117,7 @@ for i = 1:length(sig_names)
         rp.sensitivity*100, acc_ci*100, rp.specificity*100, acc_ci*100, rp.AUC, auc_ci];
 end
 
-writetable(res_accuracy, fullfile(savedir, 'accuracy_all_signatures.csv'), 'WriteRowNames', true);
+writetable(res_accuracy, fullfile(savedir, 'accuracy_all_signatures.xlsx'), 'WriteRowNames', true);
 disp(res_accuracy);
 
 %% Paired differences vs VITCS (accuracy and AUC) with 95% CI
@@ -188,8 +179,8 @@ p_mat_fdr = nan(n_sig);
 p_mat_fdr(mask) = p_fdr;
 dif_p_signatures_all_corr = array2table(p_mat_fdr, 'VariableNames', sig_names, 'RowNames', sig_names);
 
-writetable(dif_p_signatures_all, fullfile(savedir, 'pairwise_p_uncorrected.csv'), 'WriteRowNames', true);
-writetable(dif_p_signatures_all_corr, fullfile(savedir, 'pairwise_p_fdr_corrected.csv'), 'WriteRowNames', true);
+writetable(dif_p_signatures_all, fullfile(savedir, 'pairwise_p_uncorrected.xlsx'), 'WriteRowNames', true);
+writetable(dif_p_signatures_all_corr, fullfile(savedir, 'pairwise_p_fdr_corrected.xñsx'), 'WriteRowNames', true);
 writetable(dif_n01_signatures_all, fullfile(savedir, 'pairwise_n01_McNemar.xlsx'), 'WriteRowNames', true);
 writetable(dif_n10_signatures_all, fullfile(savedir, 'pairwise_n10_McNemar.xlsx'), 'WriteRowNames', true);
 
@@ -208,7 +199,7 @@ q(2:end) = mafdr(p_res.('CS+_p')(2:end), 'BHFDR', true);
 q_res = array2table(q, 'VariableNames', {'q_fdr'}, 'RowNames', sig_names);
 
 shared_variance_table = [r_res, r2_res, p_res, q_res];
-writetable(shared_variance_table, fullfile(savedir, 'shared_variance_vs_VITCS.csv'), 'WriteRowNames', true);
+writetable(shared_variance_table, fullfile(savedir, 'shared_variance_vs_VITCS.xlsx'), 'WriteRowNames', true);
 disp(shared_variance_table);
 
 %%

@@ -13,5 +13,5 @@ bash ${scritsdir}/process_stability_map.sh  "${outputdir}/VITCS_encoding_haufe_f
 fslmaths "${outputdir}/VITCS_encoding_haufe_fdr05.nii" -mul "${outputdir}/VITCS_encoding_haufe_fdr05_pos_bin.nii.gz" \
 												"${outputdir}/VITCS_encoding_haufe_fdr05_pos.nii.gz"
 
-fslmaths "${outputdir}/VITCS_encoding_haufe_fdr05.nii" -mul -abs "${outputdir}/VITCS_encoding_haufe_fdr05_neg_bin.nii.gz" \
-												"${outputdir}/VITCS_encoding_haufe_fdr05_neg_abs.nii.gz"
+fslmaths "${outputdir}/VITCS_encoding_haufe_fdr05.nii" -mul "${outputdir}/VITCS_encoding_haufe_fdr05_neg_bin.nii.gz" \
+												-abs "${outputdir}/VITCS_encoding_haufe_fdr05_neg_abs.nii.gz"

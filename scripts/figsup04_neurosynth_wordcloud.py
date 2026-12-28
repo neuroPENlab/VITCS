@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-figsup03_neurosynth_wordcloud.py
+figsup04_neurosynth_wordcloud.py
 @author: Angels Calvet-Mirabent
 
 NOTE: the underlying anatomical/functional term decoding (the Excel loaded below) was generated 

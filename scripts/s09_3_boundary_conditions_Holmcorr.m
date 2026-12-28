@@ -1,4 +1,9 @@
-%% Holm correction across studies (reads classification + regression Excels)
+%% s09_3_boundary_conditions_Holmcorr.m
+% -------------------------------------------------------------------
+% Holm correction across studies (reads classification + regression Excels)
+%
+% Dependencies
+% -------------------------------------------------------------------
 clear; clc;
 
 %% User-defined paths (TO EDIT)

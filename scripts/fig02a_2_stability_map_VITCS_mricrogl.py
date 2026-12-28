@@ -23,12 +23,12 @@ gl.colorname(2,"electric_blue")
 gl.minmax(2, 0.8, 2)
 
 # FDR 0.05 POSITIVE
-gl.overlayload(join(outputdir, 'VITCS_bootstrap_fdr05_pos_bin.nii.gz'))
+gl.overlayload(join(outputdir, 'VITCS_pairedboot_fdr05_pos_bin.nii.gz'))
 gl.colorname(3,"8redyell")
 gl.minmax(3, 0, 1)
 
 # FDR 0.05 NEGATIVE
-gl.overlayload(join(outputdir, 'VITCS_bootstrap_fdr05_neg_bin.nii.gz'))
+gl.overlayload(join(outputdir, 'VITCS_pairedboot_fdr05_neg_bin.nii.gz'))
 gl.colorname(4,"electric_blue")
 gl.minmax(4, 0, 1.3)
 

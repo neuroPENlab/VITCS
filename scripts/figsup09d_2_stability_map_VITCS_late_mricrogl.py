@@ -13,12 +13,12 @@ gl.loadimage('spm152')
 gl.backcolor(255, 255, 255)
 
 # UNC 0.01 POSITIVE
-gl.overlayload(join(outputdir, 'UNC01_pruned001_pos.nii.gz'))
+gl.overlayload(join(outputdir, 'UNC01_prunedfdr05_pos.nii.gz'))
 gl.colorname(1,"8redyell")
 gl.minmax(1, 0.9, 2)
 
 # UNC 0.01 NEGATIVE
-gl.overlayload(join(outputdir, 'UNC01_pruned001_neg.nii.gz'))
+gl.overlayload(join(outputdir, 'UNC01_prunedfdr05_neg.nii.gz'))
 gl.colorname(2,"electric_blue")
 gl.minmax(2, 0.8, 2)
 

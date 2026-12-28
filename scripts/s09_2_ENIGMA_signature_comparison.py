@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-s04_4_ENIGMA_signature_comparison.py
+s09_2_ENIGMA_signature_comparison.py
 
 Paired comparison of VITCS vs Reddan-Threat vs Liu-SUITAS in the 26 ENIGMA-FC datasets (Reviewer 3.1).
 Accuracy (correct if pattern expression > 0) and forced-choice AUC, participant-weighted and dataset-averaged,

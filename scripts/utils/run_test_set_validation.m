@@ -1,5 +1,5 @@
 function results = run_test_set_validation(basedir, contrastdir, contrast_subpath, ...
-    contrast_files, contrast_names, sig_path, output_dir, model_label, perm_test, nperm)
+    contrast_files, contrast_names, sig_path, output_dir, model_label, perm_test, nperm, train_files)
 %   Evaluate a VITCS-family signature on the Test Set.
 %
 %   results = RUN_TEST_SET_VALIDATION(basedir, contrastdir, contrast_subpath, ...
@@ -20,10 +20,11 @@ function results = run_test_set_validation(basedir, contrastdir, contrast_subpat
 %                          (from run_signature_training.m)
 %       output_dir       - directory to write this model's evaluation outputs to
 %       model_label      - short string used in filenames, e.g. 'VITCS_acq', 
-%                          'VITCS_rev', 'VITCS_early', 'VITCS_late' ...
+%                          'VITCS_rev', 'VITCS-early', 'VITCS-late' ...
 %      (Optional)
 %       perm_test        - perform permutation test (default false)
 %       nperm            - number of permutations (default 10000)
+%       train_files      - ???
 %
 %   OUTPUT
 %       results - struct with per-participant distances/outcomes for the 
@@ -40,6 +41,10 @@ end
 
 if nargin < 10 || isempty(nperm)
     nperm = 10000;
+end
+
+if perm_test && (nargin < 11 || isempty(train_files))
+    error('Acquisition contrasts (train_files) are required for the permutation test.');
 end
 
 if ~exist(output_dir, 'dir'); mkdir(output_dir); end
@@ -124,7 +129,7 @@ if perm_test
     
     % Load data
     % Training: columns = [CS+ of all training subjects, CS- of the same subjects]
-    training_data = fmri_data([getpaths(subj_tr, contrast_files{1}), getpaths(subj_tr, contrast_files{2})], maskdir);
+    training_data = fmri_data([getpaths(subj_tr, train_files{1}), getpaths(subj_tr, train_files{2})], maskdir);
     training_data.Y = [ones(n_tr, 1); -ones(n_tr, 1)];
     
     % Test set (voxels x participants)

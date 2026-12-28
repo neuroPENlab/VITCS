@@ -157,7 +157,7 @@ boot_beta_valence = nan(nboot_pathc, 1);
 rng(SEED_PATHC, 'twister');
 for b = 1:nboot_pathc
     idx = randsample(n_full, n_full, true);
-    xb = [ones(n_full, 1) X_full(idx)];
+    xb = x_design(idx, :);
  
     beta_b = regress(Y_arousal_full(idx), xb);
     boot_beta_arousal(b) = beta_b(2);
