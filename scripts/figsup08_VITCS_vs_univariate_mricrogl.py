@@ -6,7 +6,7 @@ from os.path import join
 # repository - they were downloaded from a previously published study (DOI: 10.1038/s41467-025-63078-x).
 
 basedir = '<PATH_TO_PROJECT>' # <-- EDIT THIS
-outputdir = join(basedir, 'results', 'VITCS_development', 'reliable_anatomy')
+outputdir = join(basedir, 'results', 'VITCS_development', 'stability_encoding_maps')
 figdir = join(basedir, 'figures')
 univariate_dir = '<PATH_TO_UNIVARIATE_DATA>' # <-- EDIT THIS: local folder with the downloaded study maps (see NOTE above)
 
@@ -36,28 +36,18 @@ gl.overlayload(join(outputdir, 'UNC01_prunedfdr05_neg.nii.gz'))
 gl.colorname(4, "electric_blue")
 gl.minmax(4, 0.8, 2)
 
-# UNC 0.001 POSITIVE
-gl.overlayload(join(outputdir, 'UNC001_prunedfdr05_pos.nii.gz'))
-gl.colorname(5, "8redyell")
-gl.minmax(5, 0, 1.8)
-
-# UNC 0.001 NEGATIVE
-gl.overlayload(join(outputdir, 'UNC001_prunedfdr05_neg.nii.gz'))
-gl.colorname(6, "electric_blue")
-gl.minmax(6, 0, 2.2)
-
 # FDR 0.05 POSITIVE
-gl.overlayload(join(outputdir, 'VITCS_bootstrap_fdr05_pos_bin.nii.gz'))
-gl.colorname(7, "8redyell")
-gl.minmax(7, 0, 1)
+gl.overlayload(join(outputdir, 'VITCS_pairedboot_fdr05_pos_bin.nii.gz'))
+gl.colorname(5, "8redyell")
+gl.minmax(5, 0, 1)
 
 # FDR 0.05 NEGATIVE
-gl.overlayload(join(outputdir, 'VITCS_bootstrap_fdr05_neg_bin.nii.gz'))
-gl.colorname(8, "electric_blue")
-gl.minmax(8, 0, 1.3)
+gl.overlayload(join(outputdir, 'VITCS_pairedboot_fdr05_neg_bin.nii.gz'))
+gl.colorname(6, "electric_blue")
+gl.minmax(6, 0, 1.3)
 
 gl.colorbarposition(0)
 
 gl.mosaic("A H -0.08 V 0 31.5 30 24 17 0.5 -21; S H -0.08 V 0 -48 -39 -6.4 3.1 50.3 59; C H -0.08 V 0 38.2 -2.3 -12 -16.4 -38")
 
-gl.savebmp(join(figdir, 'sup_fig5_VITCS_univariate.png'))
+gl.savebmp(join(figdir, 'sup_fig8_VITCS_univariate.png'))

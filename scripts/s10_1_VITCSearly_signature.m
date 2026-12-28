@@ -47,16 +47,15 @@ list_subj = list_subj(~ismember(list_subj, {'.', '..'}));
 CSp_early_paths = fullfile(contrastdir, list_subj, contrast_subpath, '<CS+early_contrast_name>.nii'); % <-- EDIT contrast name
 CSm_early_paths = fullfile(contrastdir, list_subj, contrast_subpath, '<CS-early_contrast_name>.nii'); % <-- EDIT contrast name
 
-% For VITCS-early validation
-contrast_files_test = {{'<name_CS+_file>'; '<name_CS-_file>'}, ...
-    {'<name_newCS+_file>'; '<name_newCS-_file>'}};     % <-- EDIT THIS
-contrast_names_test = {{'CS+', 'CS-'}, {'newCS+', 'newCS-'}};
+% For VITCS-early validation -> all trials
+contrast_files_test_acq = {'<name_CS+_file>'; '<name_CS-_file>'};     % <-- EDIT THIS
+contrast_names_test_acq = {'CS+', 'CS-'};
 % 'CS+'/'CS-'       -> acquisition (Conditioning) contrasts
-% 'newCS+'/'newCS-' -> reversal contrasts
 
-% For pattern expression calculation
-contrast_files = {'<name_CS+_file>'; '<name_CS-_file>'};     % <-- EDIT THIS
-contrast_names = {'CS+', 'CS-'};
+% Reversal -> all trials
+contrast_files_test_rev = {'<name_newCS+_file>'; '<name_newCS-_file>'};     % <-- EDIT THIS
+contrast_names_test_rev = {'newCS+', 'newCS-'};
+% 'newCS+'/'newCS-' -> reversal contrasts
 
 %% Train the VITCS-early (first five acquisition trials)
 % Run training with predefined folds for the 10-fold CV, 
@@ -64,14 +63,36 @@ contrast_names = {'CS+', 'CS-'};
 run_signature_training(basedir, CSp_early_paths, CSm_early_paths, savedir, 'VITCS-early')
 
 %% Evaluate VITCS-early model on the Test Set
-res_VITCSearly  = run_test_set_validation(basedir, contrastdir, contrast_subpath, contrast_files_test, ...
-    contrast_names_test, fullfile(savedir, 'VITCS_unthresholded_10foldCV.nii'), ...
-    fullfile(savedir, 'VITCS_roc_inputs.mat'), savedir, 'VITCS-early');
+res_VITCSearly_acq  = run_test_set_validation(basedir, contrastdir, contrast_subpath, contrast_files_test_acq, ...
+    contrast_names_test_acq, fullfile(savedir, 'VITCSearly_unthresholded_10foldCV.nii'), ...
+    savedir, 'VITCS-early_acq.mat', true, 10000);
+
+res_VITCSearly_rev  = run_test_set_validation(basedir, contrastdir, contrast_subpath, contrast_files_test_rev, ...
+    contrast_names_test_rev, fullfile(savedir, 'VITCS-early_unthresholded_10foldCV.nii'), ...
+    savedir, 'VITCS-early_rev', true, 10000);
 
 %% VITCS-early pattern expression for CS+ and CS- across the full sample
-run_full_sample_xval_pattern_expression(basedir, contrastdir, contrast_subpath, ...
-    contrast_files, contrast_names, savedir, savedir)
+pat_exp_all_trials = run_full_sample_xval_pattern_expression(basedir, contrastdir, contrast_subpath, ...
+    contrast_files_test_acq, contrast_names_test_acq, savedir, savedir, 'VITCS-early');
+
+% Calculate accuracy and AUC from all-trials CS+ vs CS- in the training set
+res_accuracy = array2table(zeros(1, 12), 'VariableNames', {'acc', 'acc_p', 'acc_se', ...
+    'sens', 'sens_ci_I', 'sens_ci_S', 'spec', 'spec_ci_I', 'spec_ci_S', 'AUC', 'AUC_ci_I', 'AUC_ci_S'});
+res_accuracy.Properties.RowNames = {'early_all_trials'};
+tr_set = load(fullfile(basedir, 'data', 'training_data.mat')).tr_set;
+nboot = 5000;
+n_subj = sum(tr_set);
+rng(1); 
+idx_all = randi(n_subj, nboot, n_subj);      % participants of each bootstrap sample
+csp = pat_exp_all_trials{tr_set, 'CS+'}; csm = pat_exp_all_trials{tr_set, 'CS-'};
+rp = roc_plot([csp; csm], [ones(length(csp), 1); zeros(length(csm), 1)], ...
+    'pairedobservations', 'noboot', 'nooutput');
+% IC binomial exacto por participante (igual para acc, sens y spec)
+[~, acc_ci] = binofit(sum(csp > csm), numel(csp));
+[auc_ci, ~] = bootstrap_auc_ci(csp, csm, nboot, 5000, idx_all);
+res_accuracy{'early_all_trials', :} = [rp.accuracy*100, rp.accuracy_p, rp.accuracy_se*100, ...
+    rp.sensitivity*100, acc_ci*100, rp.specificity*100, acc_ci*100, rp.AUC, auc_ci];
 
 %% Bootstrap the VITCS-early model (using the training set)
-run_bootstrap_feature_stability(basedir, CSp_early_paths, CSm_early_paths, ...
-    fullfile(savedir, 'reliable_anatomy'))
+boots = run_paired_bootstrap_encoding(basedir, CSp_early_paths, CSm_early_paths, fullfile(savedir, 'stability_encoding_maps'), ...
+    'n_boot', 5000, 'C', 1, 'seed', 20261016, 'use_parallel', true, 'model_label', 'VITCS-early');

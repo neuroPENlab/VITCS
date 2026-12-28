@@ -21,7 +21,7 @@ function run_signature_training(basedir, CSp_paths, CSm_paths, output_dir, model
 %       CSm_paths    - cell array with all CS- contrast paths
 %       output_dir   - directory to write this model's outputs to
 %       model_label  - short string used in filenames, e.g. 'VITCS',
-%                       'VITCS_early', 'VITCS_late'
+%                       'VITCS-early', 'VITCS-late'
 %
 %   NAME-VALUE ARGS
 %       'new_10fold_CV' (default false) - train the SVM with new folds. 
@@ -81,6 +81,12 @@ figure(1)
 rp = roc_plot(xval_dist_C1, outcome_C1, 'threshold', 'pairedobservations');
 title('ROC plot 10-fold CV (C=1)')
 
+% Participant-level forced-choice decisions
+correct = xval_dist_C1(1:n_tr_set) > xval_dist_C1(n_tr_set+1:end);
+assert(abs(mean(correct) - rp.accuracy) < 1e-10, 'Accuracy mismatch with roc_plot');
+% Exact (Clopper-Pearson) 95% CI; identical for accuracy, sensitivity, specificity
+[~, acc_ci] = binofit(sum(correct), n_tr_set);
+
 % 95% CI of the AUC (participant-level bootstrap)
 auc_ci = bootstrap_auc_ci(xval_dist_C1(1:n_tr_set), xval_dist_C1(n_tr_set+1:end), 5000, 1);
 
@@ -89,7 +95,7 @@ dif_xval_dist = stats_CV_10f.dist_from_hyperplane_xval(1:n_tr_set ...
     ) - stats_CV_10f.dist_from_hyperplane_xval(n_tr_set+1:end);
 d_cv = mean(dif_xval_dist)/std(dif_xval_dist);
 
-fprintf(['10-fold CV (C=1): accuracy: %.4f; sensitivity: %.4f; specificity: %.4f; ' ...
+fprintf(['\n10-fold CV (C=1): accuracy: %.4f; sensitivity: %.4f; specificity: %.4f; ' ...
     'p-value: %.4f; AUC: %.4f; Cohens D: %.4f\n'], rp.accuracy, rp.sensitivity, ...
     rp.specificity, rp.accuracy_p, rp.AUC, d_cv);
 
@@ -97,7 +103,7 @@ res_table = array2table(zeros(1, 13), 'VariableNames', {'accuracy', 'acc_se', 'a
     'sensitivity', 'sensitivity_ci_I', 'sensitivity_ci_S', 'specificity', ...
     'specificity_ci_I', 'specificity_ci_S', 'AUC', 'AUC_ci_I', 'AUC_ci_S', 'cohens_d'});
 res_table{1, :} = [rp.accuracy, rp.accuracy_se, rp.accuracy_p, rp.sensitivity, ...
-    rp.sensitivity_ci, rp.specificity, rp.specificity_ci, rp.AUC, auc_ci, d_cv];
+    acc_ci, rp.specificity, acc_ci, rp.AUC, auc_ci, d_cv];
 res_table.Properties.RowNames = {'Training set (10-fold CV)'};
 writetable(res_table, fullfile(output_dir, [model_label '_CV_performance.csv']), 'WriteRowNames', true);
 
@@ -132,8 +138,7 @@ if run_sensitivity_analysis
         end
  
         % Accuracy (+/- SE) via forced-choice ROC on the CV distances.
-        rp = roc_plot(stats_this_C.dist_from_hyperplane_xval, training_data.Y == 1, ...
-            'threshold', 'pairedobservations');
+        rp = roc_plot(stats_this_C.dist_from_hyperplane_xval, training_data.Y == 1, 'twochoice');
         accuracy(i) = rp.accuracy;
         accuracy_se(i) = rp.accuracy_se;
         auc(i) = rp.AUC;

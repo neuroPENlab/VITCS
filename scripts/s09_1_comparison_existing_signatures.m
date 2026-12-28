@@ -24,6 +24,7 @@
 %               Statistics and Machine Learning Toolbox (binocdf, mafdr)
 % -------------------------------------------------------------------
 clear; clc;
+addpath('utils');
 
 %% User-defined paths (TO EDIT)
 basedir = '<PATH_TO_PROJECT>';   % <-- EDIT THIS, same as s01_train_test_split.m
@@ -99,26 +100,62 @@ writetable(res_pat_exp, fullfile(savedir, 'pat_exp_full_sample_all_signatures.xl
 
 %% Accuracy per signature (forced-choice CS+ vs CS-)
 sig_names = [{'VITCS'}, signatures(:, 1)'];
-res_accuracy = array2table(zeros(length(sig_names), 6), 'VariableNames', {'acc', 'acc_p', 'acc_se', 'sens', 'spec','auc'});
+res_accuracy = array2table(zeros(length(sig_names), 12), 'VariableNames', {'acc', 'acc_p', 'acc_se', ...
+    'sens', 'sens_ci_I', 'sens_ci_S', 'spec', 'spec_ci_I', 'spec_ci_S', 'AUC', 'AUC_ci_I', 'AUC_ci_S'});
 res_accuracy.Properties.RowNames = sig_names;
 
 res_forced_choice = array2table(zeros(length(list_subj), length(sig_names)), 'VariableNames', sig_names);
 res_forced_choice.Properties.RowNames = list_subj;
 
+nboot = 5000;
+n_subj = length(list_subj);
+rng(1); idx_all = randi(n_subj, nboot, n_subj);      % participants of each bootstrap sample
+auc_boot = nan(nboot, length(sig_names));
 for i = 1:length(sig_names)
     csp = res_pat_exp.([sig_names{i} '_CS+']);
     csm = res_pat_exp.([sig_names{i} '_CS-']);
-
     res_forced_choice{:, sig_names{i}} = csp > csm;
 
-    rp = roc_plot([csp; csm], [ones(length(csp), 1); zeros(length(csm), 1)], 'threshold', 'pairedobservations');
-    res_accuracy{sig_names{i}, :} = [rp.accuracy, rp.accuracy_p, rp.accuracy_se, rp.sensitivity, rp.specificity, rp.AUC];
+    rp = roc_plot([csp; csm], [ones(length(csp), 1); zeros(length(csm), 1)], 'twochoice', 'noboot', 'nooutput');
+    % IC binomial exacto por participante (igual para acc, sens y spec)
+    correct = res_forced_choice{:, sig_names{i}};
+    assert(abs(mean(correct) - rp.accuracy) < 1e-10, 'Accuracy mismatch with roc_plot');
+    [~, acc_ci] = binofit(sum(correct), numel(correct));
+    [auc_ci, auc_boot(:, i)] = bootstrap_auc_ci(csp, csm, nboot, 1, idx_all);
+    res_accuracy{sig_names{i}, :} = [rp.accuracy*100, rp.accuracy_p, rp.accuracy_se*100, ...
+        rp.sensitivity*100, acc_ci*100, rp.specificity*100, acc_ci*100, rp.AUC, auc_ci];
 end
 
 writetable(res_accuracy, fullfile(savedir, 'accuracy_all_signatures.csv'), 'WriteRowNames', true);
 disp(res_accuracy);
 
-%% Pairwise significance comparisons (Supplementary Table 5)
+%% Paired differences vs VITCS (accuracy and AUC) with 95% CI
+n_sig = length(sig_names);
+
+% Accuracy of each signature in each bootstrap sample (same participants as in the AUC bootstrap)
+acc_boot = nan(nboot, n_sig);
+for b = 1:nboot
+    acc_boot(b, :) = mean(res_forced_choice{idx_all(b, :), :}, 1);
+end
+
+% Check (should print 0; then it can be deleted): AUC of VITCS in the last bootstrap sample, recomputed here
+rp_last = roc_plot([res_pat_exp.('VITCS_CS+')(idx_all(end, :)'); res_pat_exp.('VITCS_CS-')(idx_all(end, :)')], ...
+    [ones(n_subj, 1); zeros(n_subj, 1)], 'threshold', 'pairedobservations', 'noplot');
+disp(abs(rp_last.AUC - auc_boot(end, 1)));
+
+res_diff = array2table(nan(n_sig-1, 6), 'VariableNames', {'diff_acc', 'diff_acc_ci_I', 'diff_acc_ci_S', ...
+    'diff_AUC', 'diff_AUC_ci_I', 'diff_AUC_ci_S'}, 'RowNames', sig_names(2:end));
+for i = 2:n_sig
+    d_acc = acc_boot(:, 1) - acc_boot(:, i);
+    d_auc = auc_boot(:, 1) - auc_boot(:, i);
+    res_diff{sig_names{i}, :} = [res_accuracy{'VITCS', 'acc'} - res_accuracy{sig_names{i}, 'acc'}, prctile(d_acc*100, [2.5 97.5]), ...
+        res_accuracy{'VITCS', 'AUC'} - res_accuracy{sig_names{i}, 'AUC'}, prctile(d_auc, [2.5 97.5])];
+end
+
+writetable(res_diff, fullfile(savedir, 'DIFFERENCES_acc_AUC_vs_VITCS.xlsx'), 'WriteRowNames', true);
+disp(res_diff);
+
+%% Pairwise significance comparisons (Supplementary Table 11)
 % Exact binomial test on discordant forced-choice outcomes between each
 % pair of signatures (same statistic as McNemar's exact test).
 n_sig = length(sig_names);
@@ -166,8 +203,13 @@ for i = 1:length(sig_names)
 end
 
 r2_res = array2table(r_res.('CS+_r') .^ 2, 'VariableNames', {'R2'}, 'RowNames', sig_names);
-q_res = array2table(mafdr(p_res.('CS+_p'), 'BHFDR', true), 'VariableNames', {'q_fdr'}, 'RowNames', sig_names);
+q = nan(numel(sig_names), 1);
+q(2:end) = mafdr(p_res.('CS+_p')(2:end), 'BHFDR', true);
+q_res = array2table(q, 'VariableNames', {'q_fdr'}, 'RowNames', sig_names);
 
 shared_variance_table = [r_res, r2_res, p_res, q_res];
 writetable(shared_variance_table, fullfile(savedir, 'shared_variance_vs_VITCS.csv'), 'WriteRowNames', true);
 disp(shared_variance_table);
+
+%%
+rmpath('utils');

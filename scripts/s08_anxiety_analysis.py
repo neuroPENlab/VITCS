@@ -24,6 +24,9 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from scipy.stats import ttest_ind, pearsonr
 import pingouin as pg
+import statsmodels.formula.api as smf
+import statsmodels.api as sm
+import patsy
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 
@@ -37,23 +40,23 @@ questionnaire_path = '<PATH_TO_QUESTIONNAIRE_SCORES>'    # <-- EDIT THIS: table 
 SIGNATURE = "VITCS" # <-- EDIT THIS: 'VITCS' | 'Reddan-Threat' | 'Liu-SUITAS' | 'VITCS_early' | 'VITCS_late'
 
 if SIGNATURE == "VITCS":
-    pat_exp_path = join(basedir, 'results', 'VITCS_development', 'pat_exp_full_sample_xval.xlsx'); # from 04b + 04d
+    pat_exp_path = join(basedir, 'results', 'VITCS_development', 'pat_exp_full_sample_xval.xlsx'); # from s03_2
     pat_exp_col = ['CS+', 'CS-'];
     savedir = join(basedir, 'results', 'VITCS_anxiety_risk');
 elif SIGNATURE == "Reddan-Threat":
-    pat_exp_path = join(basedir, 'results', 'comparison_existing_signatures', 'pat_exp_full_sample_all_signatures.xlsx'); # from 04d
+    pat_exp_path = join(basedir, 'results', 'comparison_existing_signatures', 'pat_exp_full_sample_all_signatures.xlsx'); # from s09_1
     pat_exp_col = ['Reddan-Threat_CS+', 'Reddan-Threat_CS-'];
     savedir = join(basedir, 'results', 'comparison_existing_signatures');
 elif SIGNATURE == "Liu-SUITAS":
-    pat_exp_path = join(basedir, 'results', 'comparison_existing_signatures', 'pat_exp_full_sample_all_signatures.xlsx'); # from 04d
+    pat_exp_path = join(basedir, 'results', 'comparison_existing_signatures', 'pat_exp_full_sample_all_signatures.xlsx'); # from s09_1
     pat_exp_col = ['Liu-SUITAS_CS+', 'Liu-SUITAS_CS-'];
     savedir = join(basedir, 'results', 'comparison_existing_signatures');
 elif SIGNATURE == "VITCS_early":
-    pat_exp_path = join(basedir, 'results', 'VITCS_early_results', 'pat_exp_full_sample_xval.xlsx'); # from 04c
+    pat_exp_path = join(basedir, 'results', 'VITCS_early_results', 'pat_exp_full_sample_xval.xlsx'); # from s10_1
     pat_exp_col = ['CS+', 'CS-'];
     savedir = join(basedir, 'results', 'VITCS_early_results');
 elif SIGNATURE == "VITCS_late":
-    pat_exp_path = join(basedir, 'results', 'VITCS_late_results', 'pat_exp_full_sample_xval.xlsx'); # from 04c
+    pat_exp_path = join(basedir, 'results', 'VITCS_late_results', 'pat_exp_full_sample_xval.xlsx'); # from s10_2
     pat_exp_col = ['CS+', 'CS-'];
     savedir = join(basedir, 'results', 'VITCS_late_results');
 else:
@@ -127,11 +130,28 @@ patexp_used = patexp.merge(var[['Age_A', 'Sex']], left_index=True, right_index=T
 patexp_used = patexp_used.dropna()
 patexp_used.to_excel(join(savedir, col_name + '_patexp.xlsx'))
 
-# Sanity check: continuous correlation between anxiety-risk score and VITCS pattern expression
+# Continuous correlation between anxiety-risk score and VITCS pattern expression
+patexp_used['CS+_CS-'] = patexp_used[pat_exp_col[0]] - patexp_used[pat_exp_col[1]]
+
 r_csplus = pearsonr(patexp_used[col_name], patexp_used[pat_exp_col[0]])
 r_csminus = pearsonr(patexp_used[col_name], patexp_used[pat_exp_col[1]])
+r_csp_csm = pearsonr(patexp_used[col_name], patexp_used['CS+_CS-'])
 print(f"Pearson correlation anxiety_risk vs {SIGNATURE} CS+: r={r_csplus[0]:.3f}, p={r_csplus[1]:.4f}")
 print(f"Pearson correlation anxiety_risk vs {SIGNATURE} CS-: r={r_csminus[0]:.3f}, p={r_csminus[1]:.4f}")
+print(f"Pearson correlation anxiety_risk vs {SIGNATURE} CS+ - CS-: r={r_csp_csm[0]:.3f}, p={r_csp_csm[1]:.4f}")
+
+r_csplus_cov = pg.partial_corr(data=patexp_used, x=col_name, y=pat_exp_col[0], covar=['Age_A', 'Sex'], method='pearson')
+r_csminus_cov = pg.partial_corr(data=patexp_used, x=col_name, y=pat_exp_col[1], covar=['Age_A', 'Sex'], method='pearson')
+r_csp_csm_cov = pg.partial_corr(data=patexp_used, x=col_name, y='CS+_CS-', covar=['Age_A', 'Sex'], method='pearson')
+print('Partial pearson correlation anxiety_risk vs ' + SIGNATURE + ' CS+: r=' + str(round(r_csplus_cov.r.iloc[0],3)) + ', p=' + str(round(r_csplus_cov['p-val'].iloc[0],3)))
+print('Partial pearson correlation anxiety_risk vs ' + SIGNATURE + ' CS-: r=' + str(round(r_csminus_cov.r.iloc[0],3)) + ', p=' + str(round(r_csminus_cov['p-val'].iloc[0],3)))
+print('Partial pearson correlation anxiety_risk vs ' + SIGNATURE + ' CS+ - CS-: r=' + str(round(r_csp_csm_cov.r.iloc[0],3)) + ', p=' + str(round(r_csp_csm_cov['p-val'].iloc[0],3)))
+
+res_correlation = pd.DataFrame([{'Analysis': 'Pearson', 'Condition': 'CS+', 'Signature': SIGNATURE, 'r': r_csplus.statistic, 'p': r_csplus.pvalue},
+                                {'Analysis': 'Pearson', 'Condition': 'CS-', 'Signature': SIGNATURE, 'r': r_csminus.statistic, 'p': r_csminus.pvalue},
+                                {'Analysis': 'Partial Pearson', 'Condition': 'CS+', 'Signature': SIGNATURE, 'r': r_csplus_cov['r'].iloc[0], 'p': r_csplus_cov['p-val'].iloc[0]},
+                                {'Analysis': 'Partial Pearson', 'Condition': 'CS-', 'Signature': SIGNATURE, 'r': r_csminus_cov['r'].iloc[0], 'p': r_csminus_cov['p-val'].iloc[0]}])
+res_correlation.to_excel(join(savedir, SIGNATURE + '_' + col_name + '_correlation_results.xlsx'))
 
 #%% Split into upper/lower tertiles (high-risk n=57, low-risk n=57) ----------------
 patexp_used['IQ'] = np.zeros(patexp_used.shape[0])
@@ -186,14 +206,49 @@ plt.tight_layout()
 plt.show()
 
 #%% Group differences in VITCS pattern expression (CS+, CS-) between tertiles ------
+rows = []
 for pe in pat_exp_col:
     low = patexp_used[patexp_used['IQ_label'] == 'Low tertile'][pe].dropna()
     high = patexp_used[patexp_used['IQ_label'] == 'High tertile'][pe].dropna()
 
-    stat, p = ttest_ind(low, high, equal_var=False)
-    d = pg.compute_effsize(low, high, eftype='cohen')
-    print(pe)
-    print('T = ' + str(stat) + ' / p = ' + str(p) + ' / d = ' + str(d))
+    # T-test
+    stat, p = ttest_ind(high, low, equal_var=False)
+    d = pg.compute_effsize(high, low, eftype='cohen')
+    
+    # Adjusted model (age and sex)
+    model = smf.ols(f'Q("{pe}") ~ C(IQ_label) + Age_A + C(Sex)', data=patexp_used).fit()
+    term = 'C(IQ_label)[T.High tertile]'
+    diff = model.params[term]
+    ci_lo, ci_hi = model.conf_int().loc[term]
+    t_adj, p_adj = model.tvalues[term], model.pvalues[term]
+    d_adj = diff / np.sqrt(model.mse_resid)
+    
+    anova = sm.stats.anova_lm(model, typ=2)
+    F = anova.loc['C(IQ_label)', 'F']
+    ss = anova.loc['C(IQ_label)', 'sum_sq']
+    eta_p2 = ss / (ss + anova.loc['Residual', 'sum_sq'])
+    assert np.isclose(F, t_adj**2)                       # one df: F = t^2
+        
+    # Adjusted means (covariates averaged over the whole sample)
+    design = model.model.data.design_info
+    def adj_mean(g):
+        tmp = patexp_used[[pe, 'IQ_label', 'Age_A', 'Sex']].dropna().copy(); tmp['IQ_label'] = g
+        X = np.asarray(patsy.build_design_matrices([design], tmp)[0]).mean(axis=0)
+        r = model.t_test(X); ci = r.conf_int()[0]
+        return float(r.effect), ci[0], ci[1]
+    m_low, m_high = adj_mean('Low tertile'), adj_mean('High tertile')
+
+    print(f'\n{pe}  (n high = {len(high)}, n low = {len(low)})')
+    print(f'Unadjusted: t = {stat:.3f}, p = {p:.4f}, d = {d:.3f}')
+    print(f'Adjusted (age, sex): F(1, {int(model.df_resid)}) = {F:.3f}, p = {p_adj:.4f}, partial eta2 = {eta_p2:.3f}')
+    print(f'Adjusted difference (High - Low) = {diff:.3f}, 95% CI [{ci_lo:.3f}, {ci_hi:.3f}], d_adj = {d_adj:.3f}')
+    print(f'Adjusted means: Low = {m_low[0]:.3f} [{m_low[1]:.3f}, {m_low[2]:.3f}], '
+          f'High = {m_high[0]:.3f} [{m_high[1]:.3f}, {m_high[2]:.3f}]')
+
+    rows.append({'beta_map': pe, 't_unadj': stat, 'p_unadj': p, 'd_unadj': d,
+                 'F': F, 'df_resid': int(model.df_resid), 'p_adj': p_adj, 'partial_eta2': eta_p2,
+                 'adj_diff_High_minus_Low': diff, 'CI_low': ci_lo, 'CI_high': ci_hi, 'd_adj': d_adj,
+                 'adj_mean_Low': m_low[0], 'adj_mean_High': m_high[0]})
 
     summary = patexp_used.groupby('IQ_label')[pe].agg(['mean', 'std', 'count'])
     summary['sem'] = summary['std'] / np.sqrt(summary['count'])
@@ -219,4 +274,6 @@ for pe in pat_exp_col:
     plt.tight_layout()
     plt.show()
 
+res_tertils = pd.DataFrame(rows)
+res_tertils.to_excel(join(savedir, SIGNATURE + '_' + col_name + '_tertils_results.xlsx'))
 patexp_used.to_excel(join(savedir, col_name + '_patexp_tertils.xlsx'))

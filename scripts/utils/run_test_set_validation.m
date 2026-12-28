@@ -86,10 +86,14 @@ d = mean(dif_pat_exp)/std(dif_pat_exp); % Cohen's D
 
 pat_exp = [res_pat_exp{:, contrast_names{1}}; res_pat_exp{:, contrast_names{2}}];
 outcome = [ones(height(res_pat_exp), 1); zeros(height(res_pat_exp), 1)];
-rp = roc_plot(pat_exp, outcome, 'threshold', 'pairedobservations');
+rp = roc_plot(pat_exp, outcome, 'twochoice', 'noboot');
+% exact binomial CI per participant (same for accuracy, sensitivity and specificity)
+correct = res_pat_exp{:, contrast_names{1}} > res_pat_exp{:, contrast_names{2}};
+assert(abs(mean(correct) - rp.accuracy) < 1e-10, 'Accuracy mismatch with roc_plot');
+[~, acc_ci] = binofit(sum(correct), height(res_pat_exp));
 auc_ci = bootstrap_auc_ci(res_pat_exp{:, contrast_names{1}}, res_pat_exp{:, contrast_names{2}}, 5000, 1);
-res_table{model_label, :} = [rp.accuracy, rp.accuracy_se, rp.accuracy_p, rp.sensitivity, ...
-    rp.sensitivity_ci, rp.specificity, rp.specificity_ci, rp.AUC, auc_ci, d];
+res_table{model_label, :} = [rp.accuracy, rp.accuracy_se, rp.accuracy_p, ...
+    rp.sensitivity, acc_ci, rp.specificity, acc_ci, rp.AUC, auc_ci, d];
 
 writetable(res_table, fullfile(output_dir, [model_label '_test_set_values.csv']), 'WriteRowNames', true);
 fprintf('--- %s ---\n', model_label);

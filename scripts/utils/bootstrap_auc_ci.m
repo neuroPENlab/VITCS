@@ -1,4 +1,4 @@
-function [ci, auc_boot] = bootstrap_auc_ci(pe_pos, pe_neg, nboot, seed)
+function [ci, auc_boot] = bootstrap_auc_ci(pe_pos, pe_neg, nboot, seed, idx_all)
 %   Participant-level bootstrap 95% CI for the paired-observations AUC.
 %
 %   BOOTSTRAP_AUC_CI(pe_pos, pe_neg, nboot, seed)
@@ -13,6 +13,9 @@ function [ci, auc_boot] = bootstrap_auc_ci(pe_pos, pe_neg, nboot, seed)
 %                        distance from the hyperplane, or pattern expression).
 %     nboot            - number of bootstrap samples (default 5000)
 %     seed             - random seed (default random value from 1 to 1000)
+%     idx_all          - optional nboot x n matrix with the participants of each bootstrap 
+%                        sample. Pass the same matrix to several calls to evaluate several 
+%                        signatures on the SAME resampled participants.
 %   
 %   OUTPUTS
 %     ci               - 95% confidential intervals
@@ -21,11 +24,10 @@ function [ci, auc_boot] = bootstrap_auc_ci(pe_pos, pe_neg, nboot, seed)
 %   If only the CS+ > CS- contrast is available (one value per participant), call
 %   bootstrap_auc_ci(contrast, zeros(size(contrast))): roc_plot's paired mode centers
 %   each pair, so this gives the same AUC.
-%
-%   Dependencies: CANlab Core Tools (fmri_data, canlab_pattern_similarity)
 
 if nargin < 3 || isempty(nboot); nboot = 5000; end
-if nargin < 4 || isempty(seed);  seed = randi(1000, 1);     end
+if nargin < 4 || isempty(seed);  seed = 1;     end
+if nargin < 5; idx_all = []; end
 
 pe_pos = pe_pos(:);
 pe_neg = pe_neg(:);
@@ -37,8 +39,12 @@ rng(seed);
 auc_boot = nan(nboot, 1);
 
 for b = 1:nboot
-    i = randi(n, n, 1);   % participants with replacement
-    rp = roc_plot([pe_pos(i); pe_neg(i)], outcome, 'threshold', 'pairedobservations', 'noplot');
+    if isempty(idx_all)
+        i = randi(n, n, 1);   % participants with replacement
+    else
+        i = idx_all(b, :)';
+    end
+    rp = roc_plot([pe_pos(i); pe_neg(i)], outcome, 'pairedobservations', 'noboot', 'noplot', 'nooutput');
     auc_boot(b) = rp.AUC;
 end
 

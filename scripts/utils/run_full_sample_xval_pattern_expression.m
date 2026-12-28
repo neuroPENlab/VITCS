@@ -1,5 +1,5 @@
-function run_full_sample_xval_pattern_expression(basedir, contrastdir, contrast_subpath, ...
-    contrast_files, contrast_names, sigdir, output_dir)
+function res_pat_exp = run_full_sample_xval_pattern_expression(basedir, contrastdir, contrast_subpath, ...
+    contrast_files, contrast_names, sigdir, output_dir, model_label)
 %   Pattern expression (CS+/CS-) for the full sample (training + test subjects).
 %
 %   RUN_FULL_SAMPLE_XVAL_PATTERN_EXPRESSION(basedir, contrastdir, contrast_subpath, ...
@@ -21,9 +21,12 @@ function run_full_sample_xval_pattern_expression(basedir, contrastdir, contrast_
 %                          to compute pattern expression for, e.g. {'CS+'; 'CS-'}
 %       contrast_names   - cell array of column names (same length/order as 
 %                          contrast_files), e.g. {'CS+', 'CS-'}
-%       sigdir      - directory with this model's VITCS_unthresholded_10foldCV.nii
-%                     and VITCS_cv_fold_weights.mat (from run_signature_training.m)
-%       output_dir  - directory to write pat_exp_full_sample_xval.xlsx to
+%       sigdir           - directory with this model's VITCS_unthresholded_10foldCV.nii
+%                          and VITCS_cv_fold_weights.mat (from run_signature_training.m)
+%       output_dir       - directory to write pat_exp_full_sample_xval.xlsx to
+%                          if 'false' do not save
+%       model_label      - short string used in filenames, e.g. 'VITCS_acq', 
+%                          'VITCS_rev', 'VITCS_early', 'VITCS_late' ...
 %
 %   Dependencies: CANlab Core Tools (fmri_data, canlab_pattern_similarity)
 
@@ -40,8 +43,8 @@ list_subj = list_subj(~ismember(list_subj, {'.', '..'}));
 %% Load subject data, train/test split, and per-fold model weights 
 tr_set = load(fullfile(datadir, 'training_data.mat')).tr_set;
 
-cv_weights = load(fullfile(sigdir, 'VITCS_CV_10fold_weights.mat')); % other_output_cv, sample_folds
-sig = fmri_data(fullfile(sigdir, 'VITCS_unthresholded_10foldCV.nii'), maskdir);
+cv_weights = load(fullfile(sigdir, [model_label '_CV_10fold_weights.mat'])); % other_output_cv, sample_folds
+sig = fmri_data(fullfile(sigdir, [model_label '_unthresholded_10foldCV.nii']), maskdir);
 
 %% Compute out-of-fold (training) / full-model (test) pattern expression
 res_pat_exp = array2table(nan(length(list_subj), length(contrast_files)), 'VariableNames', contrast_names);
@@ -68,6 +71,8 @@ for s = 1:length(list_subj)
 end
 
 %% Save results
-writetable(res_pat_exp, fullfile(output_dir, 'pat_exp_full_sample_xval.xlsx'), 'WriteRowNames', true);
+if ~strcmp(output_dir, 'false')
+    writetable(res_pat_exp, fullfile(output_dir, 'pat_exp_full_sample_xval.xlsx'), 'WriteRowNames', true);
+end
 
 end

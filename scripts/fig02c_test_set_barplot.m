@@ -21,30 +21,32 @@ clear; clc;
 
 %% User-defined paths (TO EDIT)
 basedir = '<PATH_TO_PROJECT>';   % <-- EDIT THIS, same as s01_train_test_split.m
-savedir = fullfile(basedir, 'results', 'VITCS_validation');   % <-- if necessary, EDIT THIS
+testdir = fullfile(basedir, 'results', 'VITCS_validation');   % <-- if necessary, EDIT THIS
 figdir  = fullfile(basedir, 'figures');
 if ~exist(figdir, 'dir'); mkdir(figdir); end
 
 %% Load results from s03_validation_VITCS_test_set.m 
-R = load(fullfile(savedir, 'validation_test_set_results.mat'));
+R_acq = load(fullfile(testdir, 'VITCS_acq_validation_test_set_results.mat'));
+R_rev = load(fullfile(testdir, 'VITCS_rev_validation_test_set_results.mat'));
 
 %% Plot
 titles = {'Acquisition Test set', 'Reversal Test set'};
 filenames = {'fig02c_test_set_acquisition_barplot.png', 'fig02c_test_set_reversal_barplot.png'};
 colors = {[.4 .6 1], [1 1 0]};
 
-for C = 1:length(R.contrast_names)
-    contrast_name = R.contrast_names{C};
+R = {R_acq, R_rev};
+for c = 1:length(R)
+    r = R{c};
 
     figure;
-    barplot_columns_modified(R.res_pat_exp{R.subj_ts, contrast_name}, 'nofigure', ...
-        'colors', colors, 'names', contrast_name, 'dolines');
+    barplot_columns_modified(r.res_pat_exp{r.subj_ts, r.contrast_names}, 'nofigure', ...
+        'colors', colors, 'names', r.contrast_names, 'dolines');
     set(gca, 'FontSize', 34);
     ylabel('Pattern expression');
     xlabel('');
     ylim([-3, 6.5]);
-    title(titles{C});
+    title(titles{c});
     x0 = 10; y0 = 10; width = 800; height = 650;
     set(gcf, 'position', [x0, y0, width, height]);
-    saveas(gcf, fullfile(figdir, filenames{C}));
+    saveas(gcf, fullfile(figdir, filenames{c}));
 end

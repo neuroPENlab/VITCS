@@ -62,5 +62,15 @@ else
     save(fullfile(datadir, 'test_data.mat'), 'ts_set');
 end
 
-fprintf('Training set: n = %d\n', sum(tr_set));
-fprintf('Test set:     n = %d\n', sum(ts_set));
+mean_age_train = mean(table2array(data_excel(tr_set, 'Age')));
+std_age_train = std(table2array(data_excel(tr_set, 'Age')));
+n_F_train = sum(table2array(data_excel(tr_set, 'Sex')));
+
+mean_age_test = mean(table2array(data_excel(ts_set, 'Age')));
+std_age_test = std(table2array(data_excel(ts_set, 'Age')));
+n_F_test = sum(table2array(data_excel(ts_set, 'Sex')));
+
+fprintf('Training set: n = %d, mean age = %.2f +- %.2f, n_F = %d\n', ...
+    sum(tr_set), mean_age_train, std_age_train, n_F_train);
+fprintf('Test set:     n = %d, mean age = %.2f +- %.2f, n_F = %d\n', ...
+    sum(ts_set), mean_age_test, std_age_test, n_F_test);
