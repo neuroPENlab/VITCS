@@ -39,7 +39,7 @@ switch n_sigs
         vitcs = fmri_data(fullfile(basedir, 'results', 'VITCS_development', ...
             'VITCS_unthresholded_10foldCV.nii'), maskdir);
         reddan_threat = load_image_set('csplus');
-        suitas = fmri_data(fullfile(path_studies, 'unthresholded_pattern_weights.nii'), maskdir);
+        liu_suitas = fmri_data(fullfile(path_studies, 'unthresholded_pattern_weights.nii'), maskdir);
         sigs_names = {'VITCS', 'Reddan-Threat', 'Liu-SUITAS'};
         sigs = {vitcs, reddan_threat, liu_suitas};
 end
