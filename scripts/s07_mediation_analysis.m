@@ -5,23 +5,6 @@
 % acquisition and participants' subjective ratings (arousal and 
 % valence, separate models).
 %
-% From Methods: "First, we established a positive association between
-% the independent variable (X; VITCS brain response during the CS+
-% trials for each participant) and the dependent variable (Y; perceived
-% arousal or valence). Once these neural-subjective associations were
-% confirmed (significant path c), we examined whether they were
-% mediated by SCRs [...] (mediator M) [...]. Statistical significance
-% of the mediation effect and each individual path (a, b, and a*b) was
-% assessed using a bias-corrected and accelerated bootstrap procedure
-% [...] randomly sampling with replacement 10,000 observations."
-%
-% From Results: path c (total effect) is reported on the full available
-% sample (N = 172, participants with both VITCS pattern expression and
-% subjective ratings). Paths a, b, c', and the indirect effect (a*b)
-% are reported on the smaller subsample with usable SCR data (n = 165;
-% 7 participants excluded from SCR analyses due to recording
-% artifacts - see Methods, "Skin conductance responses").
-%
 % IMPORTANT: path c is computed via a direct bootstrap regression of Y 
 % on X on the full N=172 sample. Path c doesn't mathematically depend 
 % on M (so the reported number was unaffected), so path c is computed 

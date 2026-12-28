@@ -7,13 +7,6 @@ s08_anxiety_risk_analysis.py
 Test whether VITCS pattern expression differs between individuals at high vs. low risk for anxiety, 
 using a composite anxiety-risk score.
 
-From Methods: "To derive a composite index of anxiety risk, scores from the STAI-T and the SPSRQ-P were 
-first standardized and then subjected to principal component analysis (PCA). The first principal component 
-captured shared variance between the two measures (80%) and was used as a composite anxiety-risk score. 
-Participants were subsequently divided into upper (high-risk; n = 57) and lower (low-risk; n = 57) 
-tertiles based on this composite score. VITCS pattern expression values were computed as the dot product 
-between the VITCS weight map and individual whole-brain activation maps for CS+ and CS- trials."
-
 Run once per signature: set SIGNATURE below and re-run.
 """
 import os

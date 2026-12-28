@@ -7,10 +7,7 @@ s05_2_generalization_ENIGMA_analysis.py
 Compute VITCS (and comparison signature) classification accuracy across the 25 harmonized datasets of the 
 ENIGMA-Anxiety Fear Conditioning Group, overall and broken down by unconditioned stimulus (US) modality.
 
-From Methods: "Model generalizability was evaluated using 25 independent datasets from the ENIGMA-Anxiety 
-FC Group. [...] resulting in a final sample of 25 datasets with a total N = 1,751."
-
-Reads the pattern-expression table produced by s05_generalization_ENIGMA.m.
+Reads the pattern-expression table produced by s05_1_generalization_ENIGMA.m.
 
 Run once per signature: set SIGNATURE below and re-run.
 """
@@ -157,7 +154,7 @@ data.loc[data['US_type'].isna(), 'us_modality'] = US_MODALITY_NAN_FALLBACK
 accuracy_table = pd.DataFrame(columns=['N', 'accuracy', 'acc_ci_low', 'acc_ci_high', 'AUC', 'AUC_ci_low', 'AUC_ci_high', 'ci_basis'], 
                               index=['participant-weighted'] + list(data['us_modality'].unique()) + ['bydataset'])
 
-# (1) participant-weighted (all 1,898 participants pooled)
+# (1) participant-weighted (all 1,751 participants pooled)
 # 95% CI: two-stage bootstrap (5,000 samples): datasets resampled with replacement, then participants resampled
 # with replacement within each sampled dataset; percentile intervals.
 pe_all = [g[SIGNATURE].values for _, g in data.groupby('dataset')]

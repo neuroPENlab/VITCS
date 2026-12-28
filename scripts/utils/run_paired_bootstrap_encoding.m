@@ -6,14 +6,8 @@ function summary = run_paired_bootstrap_encoding(basedir, CSp_paths, CSm_paths, 
 %                 'seed', 20261016, 'use_parallel', true, 'model_label', 'VITCS')
 %
 %   PAIRED BOOTSTRAP
-%   run_bootstrap_feature_stability.m used predict(..., 'bootweights'),
-%   which calls MATLAB bootstrp() on the rows of obj.dat' - i.e. it
-%   resamples the 2*n IMAGES independently (CanlabCore predict.m,
-%   subfunction boot_weights). A participant's CS+ image can be drawn
-%   without their CS- image, and the CS+/CS- balance varies across
-%   samples. Here we resample the n PARTICIPANTS with replacement and
-%   always keep each participant's CS+/CS- pair together, matching the
-%   paired (within-subject) forced-choice design.
+%   The n participants are resampled with replacement and each participant's
+%   CS+/CS- pair is always kept together, matching the within-subject design.
 %
 %   ENCODING (FORWARD-MODEL) PATTERN, Haufe et al. 2014,
 %   NeuroImage 87:96-110, Eq. 6. For a linear decoder with weights w and

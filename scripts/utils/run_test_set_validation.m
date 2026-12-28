@@ -21,10 +21,13 @@ function results = run_test_set_validation(basedir, contrastdir, contrast_subpat
 %       output_dir       - directory to write this model's evaluation outputs to
 %       model_label      - short string used in filenames, e.g. 'VITCS_acq', 
 %                          'VITCS_rev', 'VITCS-early', 'VITCS-late' ...
-%      (Optional)
+%      (Optional, do permutation test)
 %       perm_test        - perform permutation test (default false)
 %       nperm            - number of permutations (default 10000)
-%       train_files      - ???
+%       train_files      - 2x1 cell array with the filenames of the CS+ and CS- 
+%                          images used to TRAIN the signature. The permutation 
+%                          test re-trains the model on these images from the 
+%                          Training Set.
 %
 %   OUTPUT
 %       results - struct with per-participant distances/outcomes for the 

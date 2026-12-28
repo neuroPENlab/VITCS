@@ -34,10 +34,10 @@ excel = pd.read_excel(path_excel, sheet_name='ALL')
 text_anat = excel.loc[:,['Anatomic','Correlation_S']].set_index('Anatomic').to_dict()['Correlation_S']
 wc.fit_words(text_anat)
 # Save the word cloud to an image file
-wc.to_file(join(figdir, 'figsup03a_neurosynth_WC_anatomic.png'))
+wc.to_file(join(figdir, 'figsup04a_neurosynth_WC_anatomic.png'))
 
 # Generate the word cloud FUNCTIONAL from the text data
 text_func = excel.loc[:,['Functional','Correlation_F']].set_index('Functional').to_dict()['Correlation_F']
 wc.fit_words(text_func)
 # Save the word cloud to an image file
-wc.to_file(join(figdir, 'figsup03b_WC_functional.png'))
+wc.to_file(join(figdir, 'figsup04b_neurosynth_WC_functional.png'))

@@ -5,9 +5,6 @@
 %
 % Requires s03_1_validation_VITCS_test_set.m to have been run first.
 %
-% For the VITCS-early and VITCS-late ROC plot, change the savedir to point
-% to its validation_test_set_results.mat folder respectively. 
-%
 % Dependencies: barplot_columns_modified.m - a locally modified copy of
 %               CANlab's barplot_columns.m, kept alongside the original
 %               in your CANlab Core Tools installation. See

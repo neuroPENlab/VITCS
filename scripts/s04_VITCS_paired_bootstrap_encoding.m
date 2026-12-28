@@ -6,9 +6,6 @@
 % (2) Computes the encoding (forward-model) pattern of the VITCS
 %    (Haufe et al., 2014) and its bootstrap inference in the same loop.
 %
-% Also run for VITCS-early / VITCS-late, which used the same image-level 
-% bootstrap.
-%
 % Dependencies: CANlab Core Tools, Spider Toolbox, Statistics Toolbox
 % -------------------------------------------------------------------
 clear; clc;

@@ -1,7 +1,7 @@
 import gl
 from os.path import join
 
-# IMPORTANT: before running this script, run .sh
+# IMPORTANT: before running this script, run figsup03a_1_encoding_map_VITCS_PREPROC.sh
 # RUN THIS SCRIPT IN MRIcroGL
 
 basedir = '<PATH_TO_PROJECT>' # <-- EDIT THIS

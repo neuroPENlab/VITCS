@@ -3,10 +3,6 @@
 % Split the full sample into a Training Set (80%) and an independent
 % Test Set (20%), stratified by trait anxiety (STAI-T).
 %
-% From Methods: "The total dataset was split into a Training Set (80%
-% of the sample; n = 138) for model development and an independent
-% Test Set (20%; n = 34) for validation, stratified by STAI-T scores."
-%
 % Dependencies: MATLAB Statistics and Machine Learning Toolbox
 %               (cvpartition, discretize)
 % -------------------------------------------------------------------

@@ -3,16 +3,13 @@
 """
 s09_2_ENIGMA_signature_comparison.py
 
-Paired comparison of VITCS vs Reddan-Threat vs Liu-SUITAS in the 26 ENIGMA-FC datasets (Reviewer 3.1).
+Paired comparison of VITCS vs Reddan-Threat vs Liu-SUITAS in the 25 ENIGMA-FC datasets.
 Accuracy (correct if pattern expression > 0) and forced-choice AUC, participant-weighted and dataset-averaged,
 with 95% CIs, and the paired DIFFERENCES (VITCS - other signature) with 95% CIs.
 
 CIs: two-stage percentile bootstrap (datasets resampled with replacement, then participants within each sampled
 dataset). The SAME resampled participants are used for the three signatures, so the differences are paired.
 A difference whose 95% CI excludes 0 is a meaningful difference.
-
-Input: table with one row per participant and one column per signature ('VITCS', 'Reddan-Threat', 'Liu-SUITAS'),
-       e.g. pattern_expression_ENIGMA_cosine_all.xlsx (same row order / participants for the three signatures).
 """
 from os.path import join
 import numpy as np
@@ -34,7 +31,7 @@ FINAL_DATASETS = ['Amsterdam_Visser_dataset_2', 'Amsterdam_Visser_dataset_9', 'A
 
 metric = 'cosine_similarity'
 
-#%% --- AUC (same function as in s04_2: replicates CANlab roc_plot.m) ----------------
+#%% --- AUC (replicates CANlab roc_plot.m) ----------------
 def paired_auc(d):
     d = np.asarray(d, float)
     pos, neg = d / 2, -d / 2

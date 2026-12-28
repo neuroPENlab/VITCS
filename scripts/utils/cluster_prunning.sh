@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Usage:
-#   ./fig_2_cluster_prunning.sh  <BASE>  <REF>  <OUT>  [MIN_FRAC]  [MIN_VOX]
+#   ./cluster_prunning.sh  <BASE>  <REF>  <OUT>  [MIN_FRAC]  [MIN_VOX]
 # Example:
-#   ./fig_2_cluster_prunning.sh unc001_pos_bin.nii.gz FDR05_pos_bin.nii.gz UNC001_prunedfdr05_pos.nii.gz 0.00 1
+#   ./cluster_prunning.sh unc001_pos_bin.nii.gz FDR05_pos_bin.nii.gz UNC001_prunedfdr05_pos.nii.gz 0.00 1
 
 set -euo pipefail
 

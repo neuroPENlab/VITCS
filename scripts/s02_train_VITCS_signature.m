@@ -3,13 +3,6 @@
 % Train the VITCS (Visually Induced Threat Conditioning Signature)
 % classifier and evaluate its cross-validated performance.
 %
-% From Methods: "We developed our whole-brain predictive model of
-% threat conditioning using support vector machines (SVMs) implemented
-% in the CANlab toolbox. [...] Within the Training Set (n = 138), the
-% predictive model was trained using CS+ and CS- contrast images from
-% the threat acquisition phase [...]. We used 10-fold cross-validation
-% to estimate within-subject classification accuracy."
-%
 % Also reproduces Supplementary Table 2 ("Sensitivity analysis of the
 % VITCS model across alternative SVM regularization parameters",
 % C = 0.01, 0.1, 1, 10).

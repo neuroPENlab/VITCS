@@ -3,14 +3,7 @@
 % Compute pattern expression of VITCS (and its early/late variants)
 % and two comparison signatures (Reddan-Threat, Liu-SUITAS) across the
 % 25 harmonized threat-conditioning datasets from the ENIGMA-Anxiety
-% Fear Conditioning Group (N = 1,751; see Table 2).
-%
-% From Methods: "Model generalizability was evaluated using 26
-% independent datasets from the ENIGMA-Anxiety FC Group. [...]
-% Individual participant-level contrast images (CS+ > CS-) were shared
-% with the central analysis team, and VITCS expression values were
-% computed centrally as the dot product between each contrast image
-% and the VITCS weight map."
+% Fear Conditioning Group (N = 1,751).
 %
 % This script only computes pattern expression per participant/
 % signature and writes a results table; dataset-level filtering,

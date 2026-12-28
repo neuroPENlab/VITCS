@@ -2,7 +2,9 @@
 % -------------------------------------------------------------------
 % Holm correction across studies (reads classification + regression Excels)
 %
-% Dependencies
+% Requires s06_boundary_conditions_FC.m and s06_boundary_conditions_corr.m
+% to have been run first.
+% Dependencies: none (MATLAB only: readtable, writetable, groupsummary)
 % -------------------------------------------------------------------
 clear; clc;
 

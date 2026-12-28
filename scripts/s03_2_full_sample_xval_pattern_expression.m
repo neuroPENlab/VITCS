@@ -11,9 +11,8 @@
 % For test-set subjects (never used in any training fold), the full
 % trained model is used directly.
 %
-% Shared input for 07_mediation_analysis.m, 08_anxiety_risk_analysis.py,
-% and 09_comparison_existing_signatures.m (Table 4's "Total Sample
-% Discrimination" row).
+% Shared input for s07_mediation_analysis.m, s08_anxiety_analysis.py,
+% and s09_1_comparison_existing_signatures.m
 %
 % Dependencies: CANlab Core Tools (fmri_data, canlab_pattern_similarity)
 % -------------------------------------------------------------------

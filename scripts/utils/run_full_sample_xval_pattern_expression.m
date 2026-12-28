@@ -3,7 +3,7 @@ function res_pat_exp = run_full_sample_xval_pattern_expression(basedir, contrast
 %   Pattern expression (CS+/CS-) for the full sample (training + test subjects).
 %
 %   RUN_FULL_SAMPLE_XVAL_PATTERN_EXPRESSION(basedir, contrastdir, contrast_subpath, ...
-%   contrast_files, contrast_names, sigdir, output_dir)
+%   contrast_files, contrast_names, sigdir, output_dir, model_label)
 %
 %   For each training-set subject, pattern expression is computed using the weight 
 %   map from the 10-fold CV fold that LEFT THAT SUBJECT OUT (out-of-fold prediction), 
@@ -11,7 +11,7 @@ function res_pat_exp = run_full_sample_xval_pattern_expression(basedir, contrast
 %   the full trained model directly.
 %
 %   INPUTS
-%       basedir     - project root
+%       basedir          - project root
 %       contrastdir      - directory containing one subfolder per subject with 
 %                          that subject's first-level contrast images
 %       contrast_subpath - subfolder path (relative to each subject's folder in 
@@ -21,12 +21,14 @@ function res_pat_exp = run_full_sample_xval_pattern_expression(basedir, contrast
 %                          to compute pattern expression for, e.g. {'CS+'; 'CS-'}
 %       contrast_names   - cell array of column names (same length/order as 
 %                          contrast_files), e.g. {'CS+', 'CS-'}
-%       sigdir           - directory with this model's VITCS_unthresholded_10foldCV.nii
-%                          and VITCS_cv_fold_weights.mat (from run_signature_training.m)
+%       sigdir           - directory with <model_label>_unthresholded_10foldCV.nii and
+%                          <model_label>_CV_10fold_weights.mat
 %       output_dir       - directory to write pat_exp_full_sample_xval.xlsx to
 %                          if 'false' do not save
-%       model_label      - short string used in filenames, e.g. 'VITCS_acq', 
-%                          'VITCS_rev', 'VITCS_early', 'VITCS_late' ...
+%       model_label      - 'VITCS', 'VITCS-early', 'VITCS-late', etc
+%
+%   OUTPUT
+%       res_pat_exp - table (participants x contrasts) with pattern expression
 %
 %   Dependencies: CANlab Core Tools (fmri_data, canlab_pattern_similarity)
 

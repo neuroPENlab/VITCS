@@ -6,14 +6,9 @@ function run_signature_training(basedir, CSp_paths, CSm_paths, output_dir, model
 %
 %   Shared training routine used for the main VITCS model (all
 %   acquisition trials) and the stage-specific VITCS-early / VITCS-late
-%   models (first/last five trials only) - see Methods, "Brain
-%   signatures of early and late threat acquisition": "The VITCS-early
-%   model was trained exclusively on the first five CS+ and CS- trials
-%   during threat acquisition, whereas the VITCS-late model was trained
-%   on the last five CS+ and CS- trials [...] performance was broadly
-%   similar to that of the signature trained using all trials" - i.e.
-%   the same training/CV procedure applies to all three models; only
-%   the input contrast images differ.
+%   models (first/last five trials only) - i.e. the same training/CV
+%   procedure applies to all three models; only the input contrast images 
+%   differ.
 %
 %   INPUTS
 %       basedir      - project root (same BASEDIR used by the caller)
