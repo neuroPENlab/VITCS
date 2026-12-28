@@ -180,7 +180,7 @@ p_mat_fdr(mask) = p_fdr;
 dif_p_signatures_all_corr = array2table(p_mat_fdr, 'VariableNames', sig_names, 'RowNames', sig_names);
 
 writetable(dif_p_signatures_all, fullfile(savedir, 'pairwise_p_uncorrected.xlsx'), 'WriteRowNames', true);
-writetable(dif_p_signatures_all_corr, fullfile(savedir, 'pairwise_p_fdr_corrected.xñsx'), 'WriteRowNames', true);
+writetable(dif_p_signatures_all_corr, fullfile(savedir, 'pairwise_p_fdr_corrected.xlsx'), 'WriteRowNames', true);
 writetable(dif_n01_signatures_all, fullfile(savedir, 'pairwise_n01_McNemar.xlsx'), 'WriteRowNames', true);
 writetable(dif_n10_signatures_all, fullfile(savedir, 'pairwise_n10_McNemar.xlsx'), 'WriteRowNames', true);
 

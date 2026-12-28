@@ -21,11 +21,8 @@ clear; clc;
 addpath('utils');
 
 %% User-defined paths (TO EDIT)
-% basedir = '<PATH_TO_PROJECT>';   % <-- EDIT THIS, same as s01_train_test_split.m
-% contrastdir = '<PATH_TO_CONTRASTS>';   % <-- EDIT THIS
-basedir = '/Users/acalvet/Repositories/VITCS_NEW_REVIEW';   % <-- EDIT THIS, same as s01_train_test_split.m
-contrastdir = '/Users/acalvet/Documents/MVPA_FISAX/DATA/contrasts_brainmask';   % <-- EDIT THIS
-
+basedir = '<PATH_TO_PROJECT>';   % <-- EDIT THIS, same as s01_train_test_split.m
+contrastdir = '<PATH_TO_CONTRASTS>';   % <-- EDIT THIS
 contrast_subpath = fullfile('REVERSAL', 'FIRST_LEVEL_REVERSAL_Half_ALL'); % <-- EDIT IF YOUR FOLDER STRUCTURE DIFFERS
 
 sigdir  = fullfile(basedir, 'results', 'VITCS_development');   % where 02_train_VITCS_signature.m wrote its outputs
@@ -41,15 +38,13 @@ patexp = run_full_sample_xval_pattern_expression(basedir, contrastdir, contrast_
 
 %% Apply VITCS model to the full sample (cross-validated) -> early and late stages
 % Early
-% contrast_files = {'<name_CS+early_file>'; '<name_CS-early_file>'};     % <-- EDIT THIS
-contrast_files = {'con_0013_mask'; 'con_0015_mask'};     % <-- EDIT THIS
+contrast_files = {'<name_CS+early_file>'; '<name_CS-early_file>'};     % <-- EDIT THIS
 contrast_names = {'CS+early', 'CS-early'};
 patexp_early = run_full_sample_xval_pattern_expression(basedir, contrastdir, contrast_subpath, ...
     contrast_files, contrast_names, sigdir, 'false', 'VITCS');
 
 % Late
-% contrast_files = {'<name_CS+late_file>'; '<name_CS-late_file>'};     % <-- EDIT THIS
-contrast_files = {'con_0014_mask'; 'con_0016_mask'};     % <-- EDIT THIS
+contrast_files = {'<name_CS+late_file>'; '<name_CS-late_file>'};     % <-- EDIT THIS
 contrast_names = {'CS+late', 'CS-late'};
 patexp_late = run_full_sample_xval_pattern_expression(basedir, contrastdir, contrast_subpath, ...
     contrast_files, contrast_names, sigdir, 'false', 'VITCS');

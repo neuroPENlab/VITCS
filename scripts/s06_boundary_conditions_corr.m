@@ -3,8 +3,10 @@ clear; clc;
 %% User-defined paths (TO EDIT)
 basedir = '<PATH_TO_PROJECT>';   % <-- EDIT THIS, same as s01_train_test_split.m
 datadir = fullfile(basedir, 'data');   % <-- if necessary, EDIT THIS
+% Path to study data
 path_studies = '<PATH_TO_SUITAS_STUDY_DATA>';    % <-- EDIT THIS
 path_reddan = '<PATH_TO_REDDAN_STUDY_DATA>';    % <-- EDIT THIS
+path_baas = '<PATH_TO_BAAS_STUDY10_DATA>';
 
 maskdir = fullfile(datadir, 'brainmask.nii');
 metric = 'dot_product';
@@ -65,7 +67,6 @@ S11 = load(fullfile(path_studies, 'Study11_Anxiety_decoder_noshock_n44_PINES_tra
 results.S8 = run_corr_plot(S11.affect, S11.subject, sigs, sigs_names, metric, 'Study 8: Reappraisal task\nNegative IAPS pictures', savedir);
 
 % --- Zhang discovery (BAAS) (Study 10)
-path_baas = '/Users/acalvet/Documents/MVPA_FISAX/RESULTS/VITCS_specificity_MORE/m3fjb-osfstorage-Main_data-archive';
 S = load(fullfile(path_baas, 'arousal_brain_activation.mat'));
 results.S10 = run_corr_plot(S.discovery, S.sub_n, sigs, sigs_names, metric, 'Study 10: Emotional video clips\nSubjective arousal', savedir);
 

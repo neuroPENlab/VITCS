@@ -53,10 +53,9 @@ print(res0)
 pooled <- predict(res0, transf = transf.ilogit) # pooled accuracy; pi.lb / pi.ub = 95% PREDICTION interval (new dataset)
 print(pooled)
 
-save_csv(data.frame(signature = SIGNATURE, k_datasets = res0$k, accuracy = pooled$pred,
-                    ci_lb = pooled$ci.lb, ci_ub = pooled$ci.ub, pi_lb = pooled$pi.lb, pi_ub = pooled$pi.ub,
-                    tau = sqrt(res0$tau2), I2 = res0$I2, Q = res0$QE, Q_df = res0$k - res0$p, Q_p = res0$QEp),
-         file.path(save_dir, paste0(SIGNATURE, "_heterogeneity.csv")), row.names = FALSE)
+save_csv(data.frame(signature = SIGNATURE, k_datasets = res0$k, accuracy = pooled$pred, ci_lb = pooled$ci.lb, 
+                    ci_ub = pooled$ci.ub, pi_lb = pooled$pi.lb, pi_ub = pooled$pi.ub, tau = sqrt(res0$tau2), 
+                    I2 = res0$I2, Q = res0$QE, Q_df = res0$k - res0$p, Q_p = res0$QEp), "heterogeneity")
 
 
 p <- predict(res0, transf = transf.ilogit)
@@ -83,7 +82,7 @@ if (SIGNATURE == "VITCS") {
     data.frame(moderator = nm, k_datasets = m$k, OR = exp(as.numeric(m$beta[2])),
                OR_lb = exp(m$ci.lb[2]), OR_ub = exp(m$ci.ub[2]), p = m$pval[2], R2 = m$R2, residual_I2 = m$I2)}))
   print(moderators)
-  save_csv(moderators, file.path(save_dir, paste0(SIGNATURE, "_metaregression_single.csv")))
+  save_csv(moderators, "metaregression_single")
   
   # US type: permutation p-value (only 5 non-shock datasets)
   set.seed(2026)
@@ -94,13 +93,12 @@ if (SIGNATURE == "VITCS") {
   pred_US <- predict(fits$US, newmods = c(0, 1), transf = transf.ilogit)
   print(pred_US)
   save_csv(data.frame(US = c("non-shock", "shock"), accuracy = pred_US$pred, ci_lb = pred_US$ci.lb, ci_ub = pred_US$ci.ub,
-                      permutation_p = perm_US$pval[2]),  file.path(save_dir, paste0(SIGNATURE, "_metaregression_US_accuracy.csv")))
+                      permutation_p = perm_US$pval[2]), "metaregression_US_accuracy")
   
   # --- 4. US type adjusted for clinical status and CS type -----------
   res_joint <- rma(yi, vi, mods = ~ us_shock + clinical + cs_type, data = dat, method = "REML", test = "knha")
   print(res_joint)
   
-  save_csv(data.frame(term = rownames(res_joint$beta), OR = exp(as.numeric(res_joint$beta)),
-                      OR_lb = exp(res_joint$ci.lb), OR_ub = exp(res_joint$ci.ub), p = res_joint$pval),
-           file.path(save_dir, paste0(SIGNATURE, "_metaregression_joint.csv")))
+  save_csv(data.frame(term = rownames(res_joint$beta), OR = exp(as.numeric(res_joint$beta)), OR_lb = exp(res_joint$ci.lb), 
+                      OR_ub = exp(res_joint$ci.ub), p = res_joint$pval), "metaregression_joint")
 }
