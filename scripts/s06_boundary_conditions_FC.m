@@ -4,8 +4,13 @@ addpath('utils');
 %% User-defined paths (TO EDIT)
 basedir = '<PATH_TO_PROJECT>';   % <-- EDIT THIS, same as s01_train_test_split.m
 datadir = fullfile(basedir, 'data');   % <-- if necessary, EDIT THIS
+% Path to study data
 path_studies = '<PATH_TO_SUITAS_STUDY_DATA>';    % <-- EDIT THIS
 path_reddan = '<PATH_TO_REDDAN_STUDY_DATA>';    % <-- EDIT THIS
+hcp_scores_path = '<PATH_TO_HCP-YA_DATA>';
+list_subj_mid = {'<list_of_subjects_MID_STUDY13>'};
+contrastdir_mid1 = '<PATH_TO_MID_STUDY13_1>';
+contrastdir_mid2 = '<PATH_TO_MID_STUDY13_2>';
 
 maskdir = fullfile(datadir, 'brainmask.nii');
 metric = 'dot_product';
@@ -67,7 +72,6 @@ S7_2 = load(fullfile(path_studies, 'Study7_Reward_neutral_n100.mat'));
 results.S11_2 = run_forced_choice(S7_2.Reward_neutral, sigs, sigs_names, metric, 'Study 11.2: MID task\nReward vs neutral', savedir);
 
 % --- Human Connectome Project Young Adult (HCP-YA) - N = 1,061  (Study 12)
-hcp_scores_path = '/Users/acalvet/Documents/MVPA_FISAX/RESULTS/VITCS_specificity/Tor_HCP/VITCS_scores_HCP_wager.mat'; % <-- EDIT THIS, e.g. fullfile(datadir, 'VITCS_scores_HCP.mat')
 VITCS_scores = load(hcp_scores_path).VITCS_scores;
 
 if strcmp(metric, 'dot_product')
@@ -102,13 +106,7 @@ res{1,:} = [numel(scores(:, 1)), rp.accuracy, rp.sensitivity, rp.specificity, ..
 results.HCP_YA  = struct('res', res, 'names', {{'VITCS'}});
 
 % --- Monetary Incentive Delay (MID) task - N = 39  (Study 13)
-list_subj_mid = {'RCPNS_04', 'RCPNS_05', 'RCPNS_09', 'RCPNS_12', 'RCPNS_15', 'RCPNS_16', 'RCPNS_19', 'RCPNS_21', 'RCPNS_28',...
-    'RCPNS_31', 'RCPNS_35', 'RCPNS_36', 'RCPNS_38', 'RCPNS_39', 'RCPNS_40', 'RCPNS_42', 'RCPNS_44', 'RCPNS_45', 'RCPNS_46', ...
-    'RCPNS_48', 'RCPNS_50', 'RCPNS_51', 'RCPNS_54', 'RCPNS_55', 'RCPNS_60', 'RCPNS_61', 'RCPNS_62', 'RCPNS_69', 'RCPNS_70',...
-    'RCPNS_77', 'RCPNS_83', 'RCPNS_85', 'RCPNS_88', 'RCPNS_89', 'RCPNS_90', 'RCPNS_92', 'RCPNS_100', 'RCPNS_101', 'RCPNS_102'};
-contrastdir_mid1 = '/Users/acalvet/Documents/MVPA_FISAX/RESULTS/VITCS_specificity/stats_paper';
-contrastdir_mid2 = '/Users/acalvet/Documents/MVPA_FISAX/RESULTS/VITCS_specificity/stats_paper_baseline';
-contrast_subpath_mid = 'stats_mid_2026'; % <-- EDIT THIS, e.g. fullfile('stats_mid')
+contrast_subpath_mid = 'stats_mid_2026'; % <-- EDIT THIS, if necessary
 
 cuegain_file = 'con_0005';
 cueloss_file = 'con_0006';
