@@ -119,7 +119,7 @@ Run in this order (after editing the path placeholders in each script):
 | 5 | `s03_3_ICC_early_late.py` | Correlation and ICC between early and late expression |
 | 6 | `s04_VITCS_paired_bootstrap_encoding.m` | Paired bootstrap of weights and Haufe encoding map |
 | 7 | `s05_1_generalization_ENIGMA.m`, `s05_2_generalization_ENIGMA_analysis.py`, `s05_3_ENIGMA_metaregression.R` | ENIGMA-Anxiety generalization and meta-regressions |
-| 8 | `s06_boundary_conditions_FC.m`, `s06_boundary_conditions_corr.m`, `s09_3_boundary_conditions_Holmcorr.m` | Boundary conditions, with Holm correction |
+| 8 | `s06_boundary_conditions_FC.m`, `s06_boundary_conditions_corr.m` | Boundary conditions, with Holm correction |
 | 9 | `s07_mediation_analysis.m` | SCR mediation of subjective arousal/valence |
 | 10 | `s08_anxiety_analysis.py` | Anxiety-risk analyses |
 | 11 | `s09_1_comparison_existing_signatures.m` | Benchmark against published signatures |
