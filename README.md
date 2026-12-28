@@ -116,15 +116,16 @@ Run in this order (after editing the path placeholders in each script):
 | 2 | `s02_train_VITCS_signature.m` | Train VITCS with 10-fold CV; SVM-C sensitivity analysis |
 | 3 | `s03_1_validation_VITCS_test_set.m` | Validate VITCS on the held-out Test Set |
 | 4 | `s03_2_full_sample_xval_pattern_expression.m` | Out-of-fold pattern expression, full sample (N=172) |
-| 5 | `s04_VITCS_paired_bootstrap_encoding.m` | Paired bootstrap of weights and Haufe encoding map |
-| 6 | `s10_1_VITCSearly_signature.m`, `s10_2_VITCSlate_signature.m` | Train/validate the early and late variants |
-| 7 | `s03_3_ICC_early_late.py` | Correlation and ICC between early and late expression |
-| 8 | `s09_1_comparison_existing_signatures.m` | Benchmark against published signatures |
-| 9 | `s05_1_generalization_ENIGMA.m`, `s05_2_generalization_ENIGMA_analysis.py`, `s05_3_ENIGMA_metaregression.R` | ENIGMA-Anxiety generalization and meta-regressions |
-| 10 | `s06_boundary_conditions_FC.m`, `s06_boundary_conditions_corr.m`, `s09_3_boundary_conditions_Holmcorr.m` | Boundary conditions, with Holm correction |
-| 11 | `s07_mediation_analysis.m` | SCR mediation of subjective arousal/valence |
-| 12 | `s08_anxiety_analysis.py` | Anxiety-risk analyses |
-| 13 | `s09_2_ENIGMA_signature_comparison.py`, `s09_4_anxiety_signature_comparison.py` | Paired comparisons between signatures |
+| 5 | `s03_3_ICC_early_late.py` | Correlation and ICC between early and late expression |
+| 6 | `s04_VITCS_paired_bootstrap_encoding.m` | Paired bootstrap of weights and Haufe encoding map |
+| 7 | `s05_1_generalization_ENIGMA.m`, `s05_2_generalization_ENIGMA_analysis.py`, `s05_3_ENIGMA_metaregression.R` | ENIGMA-Anxiety generalization and meta-regressions |
+| 8 | `s06_boundary_conditions_FC.m`, `s06_boundary_conditions_corr.m`, `s09_3_boundary_conditions_Holmcorr.m` | Boundary conditions, with Holm correction |
+| 9 | `s07_mediation_analysis.m` | SCR mediation of subjective arousal/valence |
+| 10 | `s08_anxiety_analysis.py` | Anxiety-risk analyses |
+| 11 | `s09_1_comparison_existing_signatures.m` | Benchmark against published signatures |
+| 12 | `s09_2_ENIGMA_signature_comparison.py`, `s09_4_anxiety_signature_comparison.py` | Paired comparisons between signatures |
+| 13 | `s09_3_boundary_conditions_Holmcorr.m` | Boundary conditions Holm correction within-signature and between-signatures |
+| 14 | `s10_1_VITCSearly_signature.m`, `s10_2_VITCSlate_signature.m` | Train/validate the early and late variants |
 
 File numbers group related analyses; follow the step order above.
 
