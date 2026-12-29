@@ -1,5 +1,5 @@
 pandas
-bumpy
+numpy
 scipy
 scikit-learn
 statsmodels

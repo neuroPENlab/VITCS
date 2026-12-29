@@ -12,7 +12,8 @@
 %
 % Dependencies: CANlab Core Tools (fmri_data, canlab_pattern_similarity,
 %               load_image_set, roc_plot, correlation),
-%               Statistics and Machine Learning Toolbox (binocdf, mafdr)
+%               Statistics and Machine Learning Toolbox (binocdf, binofit),
+%               Bioinformatics Toolbox (mafdr)
 % -------------------------------------------------------------------
 clear; clc;
 addpath('utils');

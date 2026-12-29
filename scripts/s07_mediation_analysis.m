@@ -7,8 +7,7 @@
 %
 % IMPORTANT: path c is computed via a direct bootstrap regression of Y 
 % on X on the full N=172 sample. Path c doesn't mathematically depend 
-% on M (so the reported number was unaffected), so path c is computed 
-% independently and directly instead.
+% on M, so path c is computed independently and directly instead.
 %
 % Run once per signature: set SIGNATURE below and re-run.
 %

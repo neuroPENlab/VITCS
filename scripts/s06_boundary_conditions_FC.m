@@ -1,3 +1,16 @@
+%% s06_boundary_conditions_FC.m
+% -------------------------------------------------------------------
+% Boundary conditions of the signatures: forced-choice classification in
+% independent datasets (Studies 3, 4, 9, 11, 12 and 13: threat
+% conditioning, emotional arousal and reward tasks). Saves accuracy, AUC
+% and effect sizes, paired comparisons between signatures (uncorrected
+% McNemar p) and ROC plots.
+%
+% Requires s02_train_VITCS_signature.m to have been run first.
+% Dependencies: CANlab Core Tools, SPM12, Neuroimaging_Pattern_Masks,
+%               Statistics and Machine Learning Toolbox,
+%               utils/bootstrap_auc_ci.m
+% -------------------------------------------------------------------
 clear; clc;
 addpath('utils');
 

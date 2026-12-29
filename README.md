@@ -21,6 +21,7 @@ This repository contains the MATLAB and Python code used to train, validate, and
 ```
 
 `results/` and `figures/` are created by the scripts and are not tracked.
+`predictive_maps/` contains the final VITCS, VITCS-early and VITCS-late weight maps, for users who want to apply them to their own data. They are not needed to run the pipeline, which regenerates them in `results/`.
 
 Scripts prefixed `sNN_` are the main analysis pipeline, run in numerical order. Scripts prefixed `fig`/`figsup` reproduce the figure panels and can be run in any order, after the corresponding `sNN_` analysis; they write their output images to `figures/`. Scripts prefixed `run_` (in `scripts/utils/`) are shared subroutines called by more than one `sNN_` script (e.g. the same training/validation/bootstrap routine is reused for the main VITCS model and for the VITCS-early / VITCS-late variants).
 
@@ -35,13 +36,15 @@ modified file is **not included** here. `scripts/barplot_columns_modified_MODIFI
 
 **MATLAB** (developed and tested on R2024a, macOS)
 - Statistics and Machine Learning Toolbox
-- [CANlab Core Tools](https://github.com/canlab/CanlabCore) (`fmri_data`, `predict`, `roc_plot`, `canlab_pattern_similarity`, `threshold`, `write`,
-  `resample_space`, `load_image_set`, `correlation`)
-- [CANlab Mediation Toolbox](https://github.com/canlab/MediationToolbox) (`mediation.m`)
+- Bioinformatics Toolbox (`mafdr`; `crossvalind`, only when drawing new CV folds)
+- [SPM12](https://www.fil.ion.ucl.ac.uk/spm/software/spm12/) (image reading/writing, required by CanlabCore)
+- [CANlab Core Tools](https://github.com/canlab/CanlabCore)
+- [CANlab Neuroimaging_Pattern_Masks](https://github.com/canlab/Neuroimaging_Pattern_Masks)
+- [CANlab Mediation Toolbox](https://github.com/canlab/MediationToolbox)
 - Spider Toolbox (SVM backend used by CANlab's `predict`)
 
 **Python** (developed with Python 3.13.9, macOS)
-- `pandas`, `numpy`, `scipy`, `scikit-learn`, `pingouin`, `matplotlib`, `seaborn`, `wordcloud`
+- `pandas`, `numpy`, `scipy`, `scikit-learn`, `statsmodels`, `patsy`, `pingouin`, `matplotlib`, `seaborn`, `wordcloud`, `openpyxl`
 
 **R** (ENIGMA meta-regressions, `s05_3_ENIGMA_metaregression.R`)
 - `metafor`, `dplyr`, `readxl`
@@ -119,7 +122,7 @@ Run in this order (after editing the path placeholders in each script):
 | 5 | `s03_3_ICC_early_late.py` | Correlation and ICC between early and late expression |
 | 6 | `s04_VITCS_paired_bootstrap_encoding.m` | Paired bootstrap of weights and Haufe encoding map |
 | 7 | `s05_1_generalization_ENIGMA.m`, `s05_2_generalization_ENIGMA_analysis.py`, `s05_3_ENIGMA_metaregression.R` | ENIGMA-Anxiety generalization and meta-regressions |
-| 8 | `s06_boundary_conditions_FC.m`, `s06_boundary_conditions_corr.m` | Boundary conditions, with Holm correction |
+| 8 | `s06_boundary_conditions_FC.m`, `s06_boundary_conditions_corr.m` | Boundary conditions |
 | 9 | `s07_mediation_analysis.m` | SCR mediation of subjective arousal/valence |
 | 10 | `s08_anxiety_analysis.py` | Anxiety-risk analyses |
 | 11 | `s09_1_comparison_existing_signatures.m` | Benchmark against published signatures |

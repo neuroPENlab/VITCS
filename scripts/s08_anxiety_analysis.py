@@ -29,7 +29,7 @@ datadir = join(basedir, 'data')
 
 questionnaire_path = '<PATH_TO_QUESTIONNAIRE_SCORES>'    # <-- EDIT THIS: table with STAI_T_A and SCSR_P_A columns per participant
 
-# ---  Which signature to run mediation for ----------------------------------
+# ---  Which signature to run ------------------------------------------------
 SIGNATURE = "VITCS" # <-- EDIT THIS: 'VITCS' | 'Reddan-Threat' | 'Liu-SUITAS' | 'VITCS_early' | 'VITCS_late'
 
 if SIGNATURE == "VITCS":

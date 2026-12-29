@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Created on Thu Nov 12 13:01:28 2026
+s03_3_ICC_early_late.py
+@author: Angels Calvet-Mirabent
 
-@author: acalvet
+Consistency of VITCS expression between early and late acquisition. For each
+participant, computes the CS+ minus CS- expression in each stage, then the
+Pearson correlation and intraclass correlation (ICC) between stages.
+
+Requires s03_2_full_sample_xval_pattern_expression.m to have been run first.
+Dependencies: pandas, pingouin, openpyxl
 """
 from os.path import join
 import pandas as pd

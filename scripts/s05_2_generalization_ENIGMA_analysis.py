@@ -105,7 +105,7 @@ FINAL_DATASET_NUMS = [2, 9, 10, 12, 14, 15, 18, 19, 22, 23, 24, 25, 26,
                        28, 30, 31, 32, 33, 36, 38, 39, 40, 41, 42, 43]
 assert len(FINAL_DATASET_NUMS) == 25, "Expected exactly 25 datasets"
 
-# ---  Which signature to run mediation for ----------------------------------
+# ---  Which signature to run ------------------------------------------------
 SIGNATURE = "VITCS" # <-- EDIT THIS: 'VITCS' | 'Reddan-Threat' | 'Liu-SUITAS' | 'VITCS_early' | 'VITCS_late'
 metric = 'cosine_similarity'
 

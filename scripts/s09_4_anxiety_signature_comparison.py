@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Created on Thu Oct 22 11:49:11 2026
+s09_4_anxiety_signature_comparison.py
+@author: Angels Calvet-Mirabent
 
-@author: acalvet
+Unique variance (delta R2) in the composite anxiety-risk score explained by
+each signature's expression, beyond age, sex and the other signatures. Run for
+CS+, CS- and both jointly, with two signatures (VITCS, Reddan-Threat) and
+three (adding Liu-SUITAS).
+
+Requires s08_anxiety_analysis.py and s09_1_comparison_existing_signatures.m
+to have been run first.
+Dependencies: pandas, statsmodels, openpyxl
 """
 from os.path import join
 import pandas as pd
@@ -11,8 +19,7 @@ import statsmodels.formula.api as smf
 
 basedir = '<PATH_TO_PROJECT>'
 
-# no tindrem els patterns en un mateix!
-pat_exp_other_path = join(basedir, 'results', 'comparison_existing_signatures', 'pat_exp_full_sample_all_signatures.xlsx') # from 04d
+pat_exp_other_path = join(basedir, 'results', 'comparison_existing_signatures', 'pat_exp_full_sample_all_signatures.xlsx') # from s09_1
 questionnaire_path = '<PATH_TO_QUESTIONNAIRE_SCORES>'    # <-- EDIT THIS: table with STAI_T_A and SCSR_P_A columns per participant
 pc1_path = join(basedir, 'data', 'pc1_anxiety_risk.xlsx')
 savedir = join(basedir, 'results', 'comparison_existing_signatures');

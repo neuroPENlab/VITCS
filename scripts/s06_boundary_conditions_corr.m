@@ -1,3 +1,15 @@
+%% s06_boundary_conditions_corr.m
+% -------------------------------------------------------------------
+% Boundary conditions of the signatures: within-subject correlation between
+% pattern expression and subjective ratings in independent datasets
+% (Studies 5-8 and 10). Tests the Fisher-z correlations against zero,
+% compares signatures with paired t-tests (uncorrected p), and saves
+% bootstrap CIs and plots.
+%
+% Requires s02_train_VITCS_signature.m to have been run first.
+% Dependencies: CANlab Core Tools, SPM12, Neuroimaging_Pattern_Masks,
+%               Statistics and Machine Learning Toolbox
+% -------------------------------------------------------------------
 clear; clc;
 
 %% User-defined paths (TO EDIT)

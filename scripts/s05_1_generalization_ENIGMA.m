@@ -32,7 +32,7 @@ excel_path = '<PATH_TO_ENIGMA_PARTICIPANT_TABLE>'; % <-- EDIT THIS
 excel = readtable(excel_path, 'VariableNamingRule', 'preserve');
 excel.Properties.RowNames = cellstr(num2str(excel.Var1));
 
-%% Which signature to run mediation for
+%% Which signature to run
 SIGNATURE = 'VITCS'; % <-- EDIT THIS: 'VITCS' | 'Reddan-Threat' | 'Liu-SUITAS' | 'VITCS_early' | 'VITCS_late'
 
 switch SIGNATURE

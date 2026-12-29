@@ -52,7 +52,7 @@ opt = p.Results;
 
 if ~exist(output_dir, 'dir'); mkdir(output_dir); end
 
-%% Paths and training data (identical to run_bootstrap_feature_stability.m)
+%% Paths and training data
 datadir = fullfile(basedir, 'data');
 maskdir = fullfile(datadir, 'brainmask.nii');
 
@@ -225,7 +225,7 @@ si_fdr = si; si_fdr.dat(~sig_fdr) = 0;
 si_fdr.fullpath = fullfile(outdir, [prefix '_fdr05.nii']);
 write(si_fdr);
 
-if write_unc   % same visualization thresholds as run_bootstrap_feature_stability.m
+if write_unc
     u001 = threshold(si, .001, 'unc', 'mask', maskdir);
     u001.fullpath = fullfile(outdir, [prefix '_unc001.nii']); write(u001, 'thresh');
     u01  = threshold(si, .01,  'unc', 'mask', maskdir);

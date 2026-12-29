@@ -3,7 +3,7 @@ function results = run_test_set_validation(basedir, contrastdir, contrast_subpat
 %   Evaluate a VITCS-family signature on the Test Set.
 %
 %   results = RUN_TEST_SET_VALIDATION(basedir, contrastdir, contrast_subpath, ...
-%   contrast_files, contrast_names, sig_path, output_dir, model_label, perm_test, nperm)
+%   contrast_files, contrast_names, sig_path, output_dir, model_label, perm_test, nperm, train_files)
 %
 %   INPUTS
 %       basedir          - project root
