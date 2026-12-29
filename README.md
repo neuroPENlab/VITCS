@@ -44,7 +44,7 @@ modified file is **not included** here. `scripts/barplot_columns_modified_MODIFI
 - Spider Toolbox (SVM backend used by CANlab's `predict`)
 
 **Python** (developed with Python 3.13.9, macOS)
-- `pandas`, `numpy`, `scipy`, `scikit-learn`, `statsmodels`, `patsy`, `pingouin`, `matplotlib`, `seaborn`, `wordcloud`, `openpyxl`
+- `pandas`, `numpy`, `scipy`, `scikit-learn`, `statsmodels`, `pingouin`, `matplotlib`, `seaborn`, `wordcloud`, `openpyxl`
 
 **R** (ENIGMA meta-regressions, `s05_3_ENIGMA_metaregression.R`)
 - `metafor`, `dplyr`, `readxl`
@@ -134,7 +134,7 @@ File numbers group related analyses; follow the step order above.
 
 ### Re-running the signature-parametrized scripts
 
-`s05_1`, `s05_2`, `s07_mediation_analysis.m` and `s08_anxiety_analysis.py` take a `SIGNATURE` variable and must be re-run for each of `'VITCS'`, `'Reddan-Threat'`, `'Liu-SUITAS'` (after step 8), `'VITCS_early'` and `'VITCS_late'` (after step 6). `s05_3_ENIGMA_metaregression.R` accepts `"VITCS"`, `"Reddan-Threat"` and `"Liu-SUITAS"`.
+`s05_1`, `s05_2`, `s07_mediation_analysis.m` and `s08_anxiety_analysis.py` take a `SIGNATURE` variable and must be re-run for each of `'VITCS'`, `'Reddan-Threat'`, `'Liu-SUITAS'` (after step 11), `'VITCS_early'` and `'VITCS_late'` (after step 14). `s05_3_ENIGMA_metaregression.R` accepts `"VITCS"`, `"Reddan-Threat"` and `"Liu-SUITAS"`.
 
 ### Figures
 

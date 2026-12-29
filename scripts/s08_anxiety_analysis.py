@@ -19,7 +19,6 @@ from scipy.stats import ttest_ind, pearsonr
 import pingouin as pg
 import statsmodels.formula.api as smf
 import statsmodels.api as sm
-import patsy
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 
@@ -209,26 +208,26 @@ for pe in pat_exp_col:
     d = pg.compute_effsize(high, low, eftype='cohen')
     
     # Adjusted model (age and sex)
-    model = smf.ols(f'Q("{pe}") ~ C(IQ_label) + Age_A + C(Sex)', data=patexp_used).fit()
-    term = 'C(IQ_label)[T.High tertile]'
+    group = 'C(IQ_label, Treatment("Low tertile"))'
+    model = smf.ols(f'Q("{pe}") ~ {group} + Age_A + C(Sex)', data=patexp_used).fit()
+    term = group + '[T.High tertile]'
     diff = model.params[term]
     ci_lo, ci_hi = model.conf_int().loc[term]
     t_adj, p_adj = model.tvalues[term], model.pvalues[term]
     d_adj = diff / np.sqrt(model.mse_resid)
     
     anova = sm.stats.anova_lm(model, typ=2)
-    F = anova.loc['C(IQ_label)', 'F']
-    ss = anova.loc['C(IQ_label)', 'sum_sq']
+    F = anova.loc[group, 'F']
+    ss = anova.loc[group, 'sum_sq']
     eta_p2 = ss / (ss + anova.loc['Residual', 'sum_sq'])
     assert np.isclose(F, t_adj**2)                       # one df: F = t^2
-        
+    
     # Adjusted means (covariates averaged over the whole sample)
-    design = model.model.data.design_info
     def adj_mean(g):
-        tmp = patexp_used[[pe, 'IQ_label', 'Age_A', 'Sex']].dropna().copy(); tmp['IQ_label'] = g
-        X = np.asarray(patsy.build_design_matrices([design], tmp)[0]).mean(axis=0)
+        X = model.model.exog.mean(axis=0)
+        X[model.model.exog_names.index(term)] = 1 if g == 'High tertile' else 0
         r = model.t_test(X); ci = r.conf_int()[0]
-        return float(r.effect), ci[0], ci[1]
+        return float(np.asarray(r.effect).item()), ci[0], ci[1]
     m_low, m_high = adj_mean('Low tertile'), adj_mean('High tertile')
 
     print(f'\n{pe}  (n high = {len(high)}, n low = {len(low)})')
